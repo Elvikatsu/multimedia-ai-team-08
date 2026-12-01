@@ -6,112 +6,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Section 6 — Applications, Evaluation, and Limitations</title>
 <style>
-:root {
-  --ink: #18212f;
-  --muted: #5c6878;
-  --line: #dce3ec;
-  --bg: #f4f7fb;
-  --accent: #4768d8;
-  --accent2: #14a38b;
-  --soft: #eaf0ff;
-  --warn: #fff4df;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-}
-main {
-  max-width: 1100px;
-  margin: 36px auto;
-  padding: 0 22px 60px;
-}
-header {
-  padding: 36px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #172a54, #4969d8);
-  color: white;
-  margin-bottom: 28px;
-}
-header h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.2;
-  margin: 0 0 14px;
-}
-header p { margin: 8px 0; color: #e9efff; }
-section {
-  margin: 24px 0;
-  padding: 28px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: 0 5px 20px rgba(20,40,80,.04);
-}
-h2 { margin-top: 0; font-size: 1.65rem; }
-h3 { font-size: 1.15rem; margin: 20px 0 8px; }
-p { margin: 10px 0; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 16px;
-}
-.card {
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #fbfcff;
-}
-.card h3 { margin-top: 0; }
-.tag {
-  display: inline-block;
-  padding: 4px 10px;
-  background: var(--soft);
-  color: #2949a9;
-  border-radius: 999px;
-  font-size: .82rem;
-  font-weight: 700;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 14px 0;
-  font-size: .95rem;
-}
-th, td {
-  border: 1px solid var(--line);
-  padding: 12px;
-  text-align: left;
-  vertical-align: top;
-}
-th { background: #edf2ff; }
-.note {
-  background: var(--warn);
-  padding: 15px 18px;
-  border-radius: 12px;
-  border-left: 4px solid #e5a52f;
-}
-.diagram {
-  overflow-x: auto;
-  margin: 16px 0;
-  padding: 14px;
-  border-radius: 14px;
-  background: #f7f9ff;
-  border: 1px solid var(--line);
-}
-svg {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: auto;
-}
-.small { font-size: .9rem; color: var(--muted); }
-a { color: var(--accent); overflow-wrap: anywhere; }
-footer { color: var(--muted); text-align: center; padding: 24px; }
+:root{--ink:#18212f;--muted:#5c6878;--line:#dce3ec;--bg:#f4f7fb;--accent:#4768d8;--accent2:#14a38b;--soft:#eaf0ff;--warn:#fff4df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:1100px;margin:36px auto;padding:0 22px 60px}
+header{padding:36px;border-radius:24px;background:linear-gradient(135deg,#172a54,#4969d8);color:white;margin-bottom:28px}
+header h1{font-size:clamp(2rem,4vw,3rem);line-height:1.2;margin:0 0 14px}
+header p{margin:8px 0;color:#e9efff}
+section{margin:24px 0;padding:28px;background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 5px 20px rgba(20,40,80,.04)}
+h2{margin-top:0;font-size:1.65rem}
+h3{font-size:1.15rem;margin:20px 0 8px}
+p{margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fbfcff}
+.card h3{margin-top:0}
+.tag{display:inline-block;padding:4px 10px;background:var(--soft);color:#2949a9;border-radius:999px;font-size:.82rem;font-weight:700}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
+th{background:#edf2ff}
+.note{background:var(--warn);padding:15px 18px;border-radius:12px;border-left:4px solid #e5a52f}
+.diagram{overflow-x:auto;margin:16px 0;padding:14px;border-radius:14px;background:#f7f9ff;border:1px solid var(--line)}
+svg{display:block;max-width:100%;height:auto;margin:auto}
+.small{font-size:.9rem;color:var(--muted)}
+a{color:var(--accent);overflow-wrap:anywhere}
+footer{color:var(--muted);text-align:center;padding:24px}
 </style>
 </head>
-
 <body>
 <main>
 
@@ -125,32 +45,16 @@ footer { color: var(--muted); text-align: center; padding: 24px; }
 <!-- 1. INTRODUCTION -->
 <section id="intro">
 <h2>1. Introduction</h2>
-
-<p>
-Artificial Intelligence (AI) for multimedia enables computers to analyze,
-understand, classify, transform, and generate content such as images,
-video, audio, and text. Evaluating these systems requires more than
-checking whether they produce an output: evaluation should consider
-task-specific performance, reliability under different conditions,
-fairness, privacy, copyright, and the consequences of mistakes.
-</p>
-
-<p>
-This section introduces common evaluation metrics, two practical
-application cases, limitations and risks, and a workflow for evaluating
-multimedia AI systems responsibly.
-</p>
+<p>Artificial Intelligence (AI) for multimedia enables computers to analyze, understand, classify, transform, and generate content such as images, video, audio, and text. Evaluating these systems requires more than checking whether they produce an output: evaluation should consider task-specific performance, reliability under different conditions, fairness, privacy, copyright, and the consequences of mistakes.</p>
+<p>This section introduces common evaluation metrics, two practical application cases, limitations and risks, and a workflow for evaluating multimedia AI systems responsibly.</p>
 </section>
 
-<!-- 2. EVALUATION METRICS -->
+<!-- 2. METRICS -->
 <section id="metrics">
 <h2>2. Accuracy and Task-Specific Evaluation Metrics</h2>
 
-<p>
-Different multimedia tasks require different evaluation measures.
-A single score may not capture all aspects of system quality, so
-metrics should be selected according to the task and its real-world impact.
-</p>
+<h3>2.1 Task–Metric Overview</h3>
+<p>Different multimedia tasks require different evaluation measures. A single score may not capture all aspects of system quality, so metrics should be selected according to the task and its real-world impact.</p>
 
 <table>
 <thead>
@@ -189,8 +93,9 @@ metrics should be selected according to the task and its real-world impact.
 </tbody>
 </table>
 
-<div class="grid">
+<h3>2.2 Key Classification Metrics</h3>
 
+<div class="grid">
 <div class="card">
 <h3>Accuracy</h3>
 <p>The proportion of predictions that are correct. It can be misleading when class distributions are imbalanced.</p>
@@ -214,65 +119,41 @@ metrics should be selected according to the task and its real-world impact.
 <p>The harmonic mean of precision and recall; useful when both are important.</p>
 <p><strong>Formula:</strong> 2 × (Precision × Recall) / (Precision + Recall)</p>
 </div>
-
 </div>
 
-<h3>Illustrative confusion matrix</h3>
+<h3>2.3 Additional Metrics and Confusion Matrix</h3>
+
+<h4>Illustrative confusion matrix</h4>
 
 <div class="diagram">
-<svg viewBox="0 0 520 260" role="img"
-aria-label="Illustrative binary classification confusion matrix">
+<svg viewBox="0 0 640 300" role="img" aria-label="Illustrative binary classification confusion matrix">
 
-<text x="260" y="26" text-anchor="middle"
-font-size="18" font-weight="700" fill="#18212f">
-Predicted labels
-</text>
+<text x="390" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#18212f">Predicted labels</text>
 
-<text x="185" y="58" text-anchor="middle"
-font-size="14" fill="#18212f">Positive</text>
+<text x="270" y="66" text-anchor="middle" font-size="16" fill="#18212f">Positive</text>
+<text x="510" y="66" text-anchor="middle" font-size="16" fill="#18212f">Negative</text>
 
-<text x="345" y="58" text-anchor="middle"
-font-size="14" fill="#18212f">Negative</text>
+<text x="42" y="165" font-size="16" fill="#18212f" transform="rotate(-90 42 165)">Actual labels</text>
 
-<text x="18" y="130" font-size="14" fill="#18212f"
-transform="rotate(-90 18 130)">Actual labels</text>
+<text x="145" y="130" text-anchor="end" font-size="16" fill="#18212f">Positive</text>
+<text x="145" y="225" text-anchor="end" font-size="16" fill="#18212f">Negative</text>
 
-<text x="80" y="105" font-size="14" fill="#18212f">Positive</text>
-<text x="80" y="190" font-size="14" fill="#18212f">Negative</text>
+<rect x="170" y="85" width="200" height="80" rx="12" fill="#c9d8ff" stroke="#4768d8" stroke-width="2"/>
+<rect x="410" y="85" width="200" height="80" rx="12" fill="#e4eaf5" stroke="#4768d8" stroke-width="2"/>
+<rect x="170" y="185" width="200" height="80" rx="12" fill="#e4eaf5" stroke="#4768d8" stroke-width="2"/>
+<rect x="410" y="185" width="200" height="80" rx="12" fill="#c9d8ff" stroke="#4768d8" stroke-width="2"/>
 
-<rect x="125" y="70" width="120" height="70" rx="8"
-fill="#c9d8ff" stroke="#4768d8"/>
+<text x="270" y="135" text-anchor="middle" font-size="28" font-weight="700" fill="#18212f">TP</text>
+<text x="510" y="135" text-anchor="middle" font-size="28" font-weight="700" fill="#18212f">FN</text>
+<text x="270" y="235" text-anchor="middle" font-size="28" font-weight="700" fill="#18212f">FP</text>
+<text x="510" y="235" text-anchor="middle" font-size="28" font-weight="700" fill="#18212f">TN</text>
 
-<rect x="265" y="70" width="120" height="70" rx="8"
-fill="#e4eaf5" stroke="#4768d8"/>
-
-<rect x="125" y="155" width="120" height="70" rx="8"
-fill="#e4eaf5" stroke="#4768d8"/>
-
-<rect x="265" y="155" width="120" height="70" rx="8"
-fill="#c9d8ff" stroke="#4768d8"/>
-
-<text x="185" y="112" text-anchor="middle"
-font-size="20" font-weight="700" fill="#18212f">TP</text>
-
-<text x="325" y="112" text-anchor="middle"
-font-size="20" font-weight="700" fill="#18212f">FN</text>
-
-<text x="185" y="197" text-anchor="middle"
-font-size="20" font-weight="700" fill="#18212f">FP</text>
-
-<text x="325" y="197" text-anchor="middle"
-font-size="20" font-weight="700" fill="#18212f">TN</text>
 </svg>
 </div>
 
-<p class="small">
-TP = true positive, TN = true negative, FP = false positive,
-FN = false negative. This diagram is conceptual, not a dataset result.
-</p>
+<p class="small">TP = true positive, TN = true negative, FP = false positive, FN = false negative. This diagram is conceptual, not a dataset result.</p>
 
 <h3>Metrics for other multimedia tasks</h3>
-
 <ul>
 <li><strong>IoU:</strong> measures the overlap between predicted and ground-truth regions, divided by their union.</li>
 <li><strong>Dice coefficient:</strong> measures overlap between two sets and is commonly used in segmentation.</li>
@@ -281,33 +162,21 @@ FN = false negative. This diagram is conceptual, not a dataset result.
 </ul>
 
 <div class="note">
-<strong>Key point:</strong> Metrics are proxies for performance.
-A high score does not automatically mean that a model is safe,
-fair, reliable, or appropriate for deployment.
+<strong>Key point:</strong> Metrics are proxies for performance. A high score does not automatically mean that a model is safe, fair, reliable, or appropriate for deployment.
 </div>
 </section>
 
-<!-- 3. APPLICATION CASES -->
+<!-- 3. APPLICATIONS -->
 <section id="applications">
 <h2>3. Applications and Real-World Application Cases</h2>
 
-<p>
-Multimedia AI can assist professionals and users by extracting information
-from media, automating repetitive tasks, and making content more accessible.
-The following cases illustrate potential benefits as well as the need
-for careful evaluation.
-</p>
+<p>Multimedia AI can assist professionals and users by extracting information from media, automating repetitive tasks, and making content more accessible. The following cases illustrate potential benefits as well as the need for careful evaluation.</p>
 
 <div class="card">
 <span class="tag">Case 1</span>
 <h3>AI-assisted medical image analysis</h3>
 
-<p>
-Image recognition and segmentation models can assist with identifying
-patterns in medical images and outlining structures or regions that may
-need attention. These tools may support clinical workflows by helping
-professionals review images or prioritize cases.
-</p>
+<p>Image recognition and segmentation models can assist with identifying patterns in medical images and outlining structures or regions that may need attention. These tools may support clinical workflows by helping professionals review images or prioritize cases.</p>
 
 <ul>
 <li><strong>Relevant tasks:</strong> image classification, object detection, segmentation.</li>
@@ -316,69 +185,43 @@ professionals review images or prioritize cases.
 </ul>
 
 <div class="diagram">
-<svg viewBox="0 0 760 160" role="img"
-aria-label="Medical image analysis workflow">
+<svg viewBox="0 0 760 160" role="img" aria-label="Medical image analysis workflow">
 
 <defs>
-<marker id="arr1" markerWidth="10" markerHeight="10"
-refX="7" refY="3" orient="auto">
+<marker id="arr1" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
 <path d="M0,0 L0,6 L8,3 z" fill="#4768d8"/>
 </marker>
 </defs>
 
-<rect x="15" y="45" width="155" height="70" rx="14"
-fill="#eaf0ff" stroke="#4768d8"/>
+<rect x="15" y="45" width="155" height="70" rx="14" fill="#eaf0ff" stroke="#4768d8"/>
+<rect x="205" y="45" width="155" height="70" rx="14" fill="#eaf0ff" stroke="#4768d8"/>
+<rect x="395" y="45" width="155" height="70" rx="14" fill="#eaf0ff" stroke="#4768d8"/>
+<rect x="585" y="45" width="155" height="70" rx="14" fill="#d9f5ee" stroke="#14a38b"/>
 
-<rect x="205" y="45" width="155" height="70" rx="14"
-fill="#eaf0ff" stroke="#4768d8"/>
+<text x="92" y="75" text-anchor="middle" font-size="15" fill="#18212f">Medical image</text>
+<text x="92" y="96" text-anchor="middle" font-size="15" fill="#18212f">input</text>
 
-<rect x="395" y="45" width="155" height="70" rx="14"
-fill="#eaf0ff" stroke="#4768d8"/>
+<text x="282" y="75" text-anchor="middle" font-size="15" fill="#18212f">AI analysis</text>
+<text x="282" y="96" text-anchor="middle" font-size="15" fill="#18212f">and prediction</text>
 
-<rect x="585" y="45" width="155" height="70" rx="14"
-fill="#d9f5ee" stroke="#14a38b"/>
+<text x="472" y="75" text-anchor="middle" font-size="15" fill="#18212f">Review of result</text>
+<text x="472" y="96" text-anchor="middle" font-size="15" fill="#18212f">and uncertainty</text>
 
-<text x="92" y="75" text-anchor="middle"
-font-size="15" fill="#18212f">Medical image</text>
-<text x="92" y="96" text-anchor="middle"
-font-size="15" fill="#18212f">input</text>
+<text x="662" y="75" text-anchor="middle" font-size="15" fill="#18212f">Professional</text>
+<text x="662" y="96" text-anchor="middle" font-size="15" fill="#18212f">decision</text>
 
-<text x="282" y="75" text-anchor="middle"
-font-size="15" fill="#18212f">AI analysis</text>
-<text x="282" y="96" text-anchor="middle"
-font-size="15" fill="#18212f">and prediction</text>
-
-<text x="472" y="75" text-anchor="middle"
-font-size="15" fill="#18212f">Review of result</text>
-<text x="472" y="96" text-anchor="middle"
-font-size="15" fill="#18212f">and uncertainty</text>
-
-<text x="662" y="75" text-anchor="middle"
-font-size="15" fill="#18212f">Professional</text>
-<text x="662" y="96" text-anchor="middle"
-font-size="15" fill="#18212f">decision</text>
-
-<path d="M170 80 L200 80 M360 80 L390 80 M550 80 L580 80"
-stroke="#4768d8" stroke-width="3" marker-end="url(#arr1)"/>
+<path d="M170 80 L200 80 M360 80 L390 80 M550 80 L580 80" stroke="#4768d8" stroke-width="3" marker-end="url(#arr1)"/>
 </svg>
 </div>
 
-<p class="small">
-Illustrative workflow. AI output is not a substitute for professional
-diagnosis or clinical judgment.
-</p>
+<p class="small">Illustrative workflow. AI output is not a substitute for professional diagnosis or clinical judgment.</p>
 </div>
 
 <div class="card">
 <span class="tag">Case 2</span>
 <h3>Speech recognition for accessibility and communication</h3>
 
-<p>
-Speech-to-text systems can generate captions, transcribe meetings,
-support voice interfaces, and help users access spoken information.
-They may improve access for people who are deaf or hard of hearing
-and for users who benefit from searchable transcripts.
-</p>
+<p>Speech-to-text systems can generate captions, transcribe meetings, support voice interfaces, and help users access spoken information. They may improve access for people who are deaf or hard of hearing and for users who benefit from searchable transcripts.</p>
 
 <ul>
 <li><strong>Relevant tasks:</strong> audio processing, speech recognition, language processing, captioning.</li>
@@ -387,57 +230,36 @@ and for users who benefit from searchable transcripts.
 </ul>
 
 <div class="diagram">
-<svg viewBox="0 0 760 160" role="img"
-aria-label="Speech recognition workflow">
+<svg viewBox="0 0 760 160" role="img" aria-label="Speech recognition workflow">
 
 <defs>
-<marker id="arr2" markerWidth="10" markerHeight="10"
-refX="7" refY="3" orient="auto">
+<marker id="arr2" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
 <path d="M0,0 L0,6 L8,3 z" fill="#4768d8"/>
 </marker>
 </defs>
 
-<rect x="15" y="45" width="155" height="70" rx="14"
-fill="#eaf0ff" stroke="#4768d8"/>
+<rect x="15" y="45" width="155" height="70" rx="14" fill="#eaf0ff" stroke="#4768d8"/>
+<rect x="205" y="45" width="155" height="70" rx="14" fill="#eaf0ff" stroke="#4768d8"/>
+<rect x="395" y="45" width="155" height="70" rx="14" fill="#eaf0ff" stroke="#4768d8"/>
+<rect x="585" y="45" width="155" height="70" rx="14" fill="#d9f5ee" stroke="#14a38b"/>
 
-<rect x="205" y="45" width="155" height="70" rx="14"
-fill="#eaf0ff" stroke="#4768d8"/>
+<text x="92" y="75" text-anchor="middle" font-size="15" fill="#18212f">Audio / speech</text>
+<text x="92" y="96" text-anchor="middle" font-size="15" fill="#18212f">input</text>
 
-<rect x="395" y="45" width="155" height="70" rx="14"
-fill="#eaf0ff" stroke="#4768d8"/>
+<text x="282" y="75" text-anchor="middle" font-size="15" fill="#18212f">Speech model</text>
+<text x="282" y="96" text-anchor="middle" font-size="15" fill="#18212f">processing</text>
 
-<rect x="585" y="45" width="155" height="70" rx="14"
-fill="#d9f5ee" stroke="#14a38b"/>
+<text x="472" y="75" text-anchor="middle" font-size="15" fill="#18212f">Transcript /</text>
+<text x="472" y="96" text-anchor="middle" font-size="15" fill="#18212f">captions</text>
 
-<text x="92" y="75" text-anchor="middle"
-font-size="15" fill="#18212f">Audio / speech</text>
-<text x="92" y="96" text-anchor="middle"
-font-size="15" fill="#18212f">input</text>
+<text x="662" y="75" text-anchor="middle" font-size="15" fill="#18212f">User access</text>
+<text x="662" y="96" text-anchor="middle" font-size="15" fill="#18212f">and review</text>
 
-<text x="282" y="75" text-anchor="middle"
-font-size="15" fill="#18212f">Speech model</text>
-<text x="282" y="96" text-anchor="middle"
-font-size="15" fill="#18212f">processing</text>
-
-<text x="472" y="75" text-anchor="middle"
-font-size="15" fill="#18212f">Transcript /</text>
-<text x="472" y="96" text-anchor="middle"
-font-size="15" fill="#18212f">captions</text>
-
-<text x="662" y="75" text-anchor="middle"
-font-size="15" fill="#18212f">User access</text>
-<text x="662" y="96" text-anchor="middle"
-font-size="15" fill="#18212f">and review</text>
-
-<path d="M170 80 L200 80 M360 80 L390 80 M550 80 L580 80"
-stroke="#4768d8" stroke-width="3" marker-end="url(#arr2)"/>
+<path d="M170 80 L200 80 M360 80 L390 80 M550 80 L580 80" stroke="#4768d8" stroke-width="3" marker-end="url(#arr2)"/>
 </svg>
 </div>
 
-<p class="small">
-Illustrative workflow. Captions and transcripts should be checked
-when accuracy is critical.
-</p>
+<p class="small">Illustrative workflow. Captions and transcripts should be checked when accuracy is critical.</p>
 </div>
 </section>
 
@@ -446,65 +268,35 @@ when accuracy is critical.
 <h2>4. Limitations, Risks, and Failure Cases</h2>
 
 <div class="grid">
-
 <div class="card">
 <h3>Robustness</h3>
-<p>
-Models may perform differently with noise, lighting changes, unusual
-camera angles, compression, accents, unfamiliar content, or data unlike
-their training examples. Robustness testing should include realistic
-variation and edge cases.
-</p>
+<p>Models can fail under noise, poor lighting, unusual angles, accents, or unfamiliar data. Test them under realistic conditions.</p>
 </div>
 
 <div class="card">
 <h3>Bias and fairness</h3>
-<p>
-Training data may underrepresent some people, environments, languages,
-or content types. This can create uneven performance. Evaluation should
-examine relevant groups and document gaps rather than rely only on
-an overall score.
-</p>
+<p>Training data may not represent everyone equally. Test performance across relevant groups and report any gaps.</p>
 </div>
 
 <div class="card">
 <h3>Privacy</h3>
-<p>
-Images, videos, voices, and transcripts may contain personal or sensitive
-information. Data collection, retention, access, sharing, and processing
-should be governed by appropriate safeguards and consent or other
-lawful bases.
-</p>
+<p>Media may contain sensitive information. Protect data, limit access and retention, and follow applicable consent and privacy rules.</p>
 </div>
 
 <div class="card">
 <h3>Copyright and provenance</h3>
-<p>
-Training and generated media can raise questions about ownership,
-licensing, attribution, and permitted use. Teams should review applicable
-rules, licenses, and source provenance and avoid assuming that AI-generated
-content is automatically free of restrictions.
-</p>
+<p>AI training and outputs may raise copyright or licensing questions. Check permissions, attribution, and source information.</p>
 </div>
 
 <div class="card">
 <h3>Incorrect or misleading outputs</h3>
-<p>
-AI may misclassify content, miss important details, produce inaccurate
-captions, or generate plausible but false media. Outputs need validation
-and human oversight when errors could cause harm.
-</p>
+<p>AI can make mistakes or produce misleading content. Verify outputs, especially when mistakes could cause harm.</p>
 </div>
 
 <div class="card">
 <h3>Deployment challenges</h3>
-<p>
-Latency, compute cost, model updates, security, integration, monitoring,
-accessibility, and user training all affect real-world usability.
-Performance during testing may not match performance after deployment.
-</p>
+<p>Cost, speed, security, updates, integration, and monitoring can affect real-world use. Performance may change after deployment.</p>
 </div>
-
 </div>
 
 <h3>Examples of failure modes</h3>
@@ -516,9 +308,7 @@ Performance during testing may not match performance after deployment.
 </ul>
 
 <div class="note">
-<strong>Responsible practice:</strong> Document intended use, test on representative
-data, monitor performance, provide human review for high-impact decisions,
-protect sensitive information, and communicate limitations to users.
+<strong>Responsible practice:</strong> Document intended use, test on representative data, monitor performance, provide human review for high-impact decisions, protect sensitive information, and communicate limitations to users.
 </div>
 </section>
 
@@ -527,38 +317,20 @@ protect sensitive information, and communicate limitations to users.
 <h2>5. Multimedia AI Evaluation and Deployment Workflow</h2>
 
 <div class="diagram">
-<svg viewBox="0 0 800 340" role="img"
-aria-label="Evaluation and deployment workflow">
+<svg viewBox="0 0 800 340" role="img" aria-label="Evaluation and deployment workflow">
 
-<defs>
-<marker id="arr3" markerWidth="10" markerHeight="10"
-refX="7" refY="3" orient="auto">
-<path d="M0,0 L0,6 L8,3 z" fill="#4768d8"/>
-</marker>
-</defs>
+<rect x="245" y="15" width="310" height="55" rx="14" fill="#eaf0ff" stroke="#4768d8"/>
+<text x="400" y="48" text-anchor="middle" font-size="16" fill="#18212f">1. Define task and intended use</text>
 
-<rect x="245" y="15" width="310" height="55" rx="14"
-fill="#eaf0ff" stroke="#4768d8"/>
-<text x="400" y="48" text-anchor="middle"
-font-size="16" fill="#18212f">1. Define task and intended use</text>
+<rect x="245" y="100" width="310" height="55" rx="14" fill="#eaf0ff" stroke="#4768d8"/>
+<text x="400" y="133" text-anchor="middle" font-size="16" fill="#18212f">2. Collect and prepare data</text>
 
-<rect x="245" y="100" width="310" height="55" rx="14"
-fill="#eaf0ff" stroke="#4768d8"/>
-<text x="400" y="133" text-anchor="middle"
-font-size="16" fill="#18212f">2. Collect and prepare data</text>
+<rect x="245" y="185" width="310" height="55" rx="14" fill="#eaf0ff" stroke="#4768d8"/>
+<text x="400" y="218" text-anchor="middle" font-size="16" fill="#18212f">3. Evaluate with suitable metrics</text>
 
-<rect x="245" y="185" width="310" height="55" rx="14"
-fill="#eaf0ff" stroke="#4768d8"/>
-<text x="400" y="218" text-anchor="middle"
-font-size="16" fill="#18212f">3. Evaluate with suitable metrics</text>
+<rect x="245" y="270" width="310" height="55" rx="14" fill="#d9f5ee" stroke="#14a38b"/>
+<text x="400" y="303" text-anchor="middle" font-size="16" fill="#18212f">4. Deploy, monitor, and improve</text>
 
-<rect x="245" y="270" width="310" height="55" rx="14"
-fill="#d9f5ee" stroke="#14a38b"/>
-<text x="400" y="303" text-anchor="middle"
-font-size="16" fill="#18212f">4. Deploy, monitor, and improve</text>
-
-<path d="M400 70 L400 95 M400 155 L400 180 M400 240 L400 265"
-stroke="#4768d8" stroke-width="3" marker-end="url(#arr3)"/>
 </svg>
 </div>
 
@@ -575,155 +347,67 @@ stroke="#4768d8" stroke-width="3" marker-end="url(#arr3)"/>
 <h2>6. Resources and Further Reading</h2>
 
 <ul>
-<li>
-<a href="https://www.nist.gov/itl/ai-risk-management-framework"
-target="_blank" rel="noopener noreferrer">
-NIST AI Risk Management Framework (AI RMF)
-</a>
-— guidance for managing AI-related risks.
-</li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI Risk Management Framework (AI RMF)</a> — guidance for managing AI-related risks.</li>
 
-<li>
-<a href="https://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook"
-target="_blank" rel="noopener noreferrer">
-NIST AI RMF Playbook
-</a>
-— practical resources associated with the framework.
-</li>
+<li><a href="https://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook" target="_blank" rel="noopener noreferrer">NIST AI RMF Playbook</a> — practical resources associated with the framework.</li>
 
-<li>
-<a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
-target="_blank" rel="noopener noreferrer">
-Google Machine Learning: Classification metrics
-</a>
-— explanations of accuracy, precision, and recall.
-</li>
+<li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall" target="_blank" rel="noopener noreferrer">Google Machine Learning: Classification metrics</a> — explanations of accuracy, precision, and recall.</li>
 
-<li>
-<a href="https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-and-machine-learning-aiml-enabled-medical-devices"
-target="_blank" rel="noopener noreferrer">
-FDA: AI/ML-enabled medical devices
-</a>
-— regulatory information and resources about medical-device applications.
-</li>
+<li><a href="https://www.fda.gov/medical-devices/software-medical-device-samd/artificial-intelligence-and-machine-learning-aiml-enabled-medical-devices" target="_blank" rel="noopener noreferrer">FDA: AI/ML-enabled medical devices</a> — regulatory information and resources about medical-device applications.</li>
 </ul>
 
-<p class="small">
-Links are provided as starting points for further reading.
-Verify the latest content and cite the specific pages consulted
-in the final project.
-</p>
+<p class="small">Links are provided as starting points for further reading. Verify the latest content and cite the specific pages consulted in the final project.</p>
 </section>
 
 <!-- 7. CONNECTIONS -->
 <section id="connections">
 <h2>7. Connections to Other Sections</h2>
 
-<p>
-This section builds on the multimedia AI concepts discussed throughout
-the project and connects them to evaluation and responsible deployment.
-</p>
+<p>This section builds on the multimedia AI concepts discussed throughout the project and connects them to evaluation and responsible deployment.</p>
 
 <div class="grid">
-
 <div class="card">
 <h3>Recognition</h3>
-<p>
-Recognition systems classify or identify content. Metrics such as accuracy,
-precision, recall, and F1-score help assess prediction performance.
-However, testing should also consider class imbalance, false predictions,
-and robustness.
-</p>
+<p>Recognition systems classify or identify content. Metrics such as accuracy, precision, recall, and F1-score help assess prediction performance. However, testing should also consider class imbalance, false predictions, and robustness.</p>
 </div>
 
 <div class="card">
 <h3>Segmentation</h3>
-<p>
-Segmentation assigns labels to regions or pixels. Metrics such as IoU
-and Dice quantify overlap, but visual inspection and testing across
-different conditions can reveal errors that aggregate scores may hide.
-</p>
+<p>Segmentation assigns labels to regions or pixels. Metrics such as IoU and Dice quantify overlap, but visual inspection and testing across different conditions can reveal errors that aggregate scores may hide.</p>
 </div>
 
 <div class="card">
 <h3>Audio AI</h3>
-<p>
-Speech recognition converts audio into text. WER and CER help measure
-transcription errors, while noise, accent, privacy, and accessibility
-testing help assess practical usability.
-</p>
+<p>Speech recognition converts audio into text. WER and CER help measure transcription errors, while noise, accent, privacy, and accessibility testing help assess practical usability.</p>
 </div>
 
 <div class="card">
 <h3>Generation</h3>
-<p>
-Generative AI creates or transforms media. Evaluation may include
-human assessment, relevance, fidelity, diversity, and safety.
-Generated content can still be misleading or raise privacy, bias,
-and copyright concerns.
-</p>
+<p>Generative AI creates or transforms media. Evaluation may include human assessment, relevance, fidelity, diversity, and safety. Generated content can still be misleading or raise privacy, bias, and copyright concerns.</p>
+</div>
 </div>
 
-</div>
-
-<p>
-These connections show that evaluating multimedia AI involves both
-technical performance and the broader context in which systems are used.
-The metrics and limitations in this section complement the earlier
-explanations of recognition, segmentation, audio processing, and generation.
-</p>
+<p>These connections show that evaluating multimedia AI involves both technical performance and the broader context in which systems are used. The metrics and limitations in this section complement the earlier explanations of recognition, segmentation, audio processing, and generation.</p>
 </section>
 
 <!-- 8. REFLECTION -->
 <section id="reflection">
 <h2>8. Learning Reflection</h2>
 
-<p>
-Through this topic, we learned that evaluating multimedia AI is more
-complicated than checking whether a model produces the correct output.
-Different tasks require different metrics, and a metric that is suitable
-for one task may not be meaningful for another. For example, classification
-metrics help evaluate recognition, overlap-based metrics are useful for
-segmentation, and transcription metrics can evaluate speech recognition.
-</p>
+<p>Through this topic, we learned that evaluating multimedia AI is more complicated than checking whether a model produces the correct output. Different tasks require different metrics, and a metric that is suitable for one task may not be meaningful for another. For example, classification metrics help evaluate recognition, overlap-based metrics are useful for segmentation, and transcription metrics can evaluate speech recognition.</p>
 
-<p>
-We also learned that AI applications can offer meaningful benefits in
-areas such as medical image analysis and accessibility. However, the
-usefulness of these systems depends on the quality of their data, how
-they are tested, and whether users understand their limitations.
-Errors can become important when systems are used in real environments
-rather than controlled demonstrations.
-</p>
+<p>We also learned that AI applications can offer meaningful benefits in areas such as medical image analysis and accessibility. However, the usefulness of these systems depends on the quality of their data, how they are tested, and whether users understand their limitations. Errors can become important when systems are used in real environments rather than controlled demonstrations.</p>
 
-<p>
-Finally, responsible AI development requires attention to robustness,
-fairness, privacy, copyright, and human oversight. We believe that AI
-should be evaluated not only by its technical performance but also by
-its reliability and impact on people. Testing, monitoring, transparency,
-and responsible use are important parts of deploying multimedia AI systems.
-</p>
+<p>Finally, responsible AI development requires attention to robustness, fairness, privacy, copyright, and human oversight. We believe that AI should be evaluated not only by its technical performance but also by its reliability and impact on people. Testing, monitoring, transparency, and responsible use are important parts of deploying multimedia AI systems.</p>
 </section>
 
 <!-- 9. AI USE -->
 <section id="ai-use">
 <h2>9. AI and Source Use</h2>
 
-<p>
-AI tools were used as supplementary assistance during the preparation
-of this section, including helping organize the topics, clarify technical
-concepts, and improve the structure and readability of explanations.
-The information and examples were reviewed by the project authors,
-who remain responsible for checking accuracy, verifying sources,
-and complying with course requirements.
-</p>
+<p>AI tools were used as supplementary assistance during the preparation of this section, including helping organize the topics, clarify technical concepts, and improve the structure and readability of explanations. The information and examples were reviewed by the project authors, who remain responsible for checking accuracy, verifying sources, and complying with course requirements.</p>
 
-<p>
-External resources are listed in the Further Reading section.
-Any source used directly for factual claims should be cited according
-to the course's citation requirements. AI assistance does not replace
-original research, source verification, or the authors' own understanding.
-</p>
+<p>External resources are listed in the Further Reading section. Any source used directly for factual claims should be cited according to the course's citation requirements. AI assistance does not replace original research, source verification, or the authors' own understanding.</p>
 </section>
 
 <!-- 10. AUTHORS -->
@@ -734,20 +418,10 @@ original research, source verification, or the authors' own understanding.
 <p><strong>Project:</strong> Topic #4 — Artificial Intelligence for Multimedia</p>
 <p><strong>Team:</strong> 08</p>
 <p><strong>Section:</strong> Applications, Evaluation, and Limitations</p>
-<p><strong>Authors:</strong> [Add team member names]</p>
-<p>
-<strong>Repository:</strong>
-<a href="https://github.com/Elvikatsu/multimedia-ai-team-08"
-target="_blank" rel="noopener noreferrer">
-https://github.com/Elvikatsu/multimedia-ai-team-08
-</a>
-</p>
+<p><strong>Authors:</strong> Pat -1123829</p>
+<p><strong>Repository:</strong> <a href="https://github.com/Elvikatsu/multimedia-ai-team-08" target="_blank" rel="noopener noreferrer">https://github.com/Elvikatsu/multimedia-ai-team-08</a></p>
 </div>
 
-<p class="small">
-Please replace the author placeholder with the names required
-by your course before submitting.
-</p>
 </section>
 
 <footer>
