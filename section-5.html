@@ -1,1 +1,122 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 5 章｜章節名稱待填｜多媒體學習站</title><link rel="stylesheet" href="style.css"></head><body><header><p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p><h1>第 5 章｜章節名稱待填</h1><nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav></header><main><section class="notice">這是填寫提示，請以自己的內容取代，並刪除未使用的提示。每頁需各自完成所有要求。</section><section><h2>章節主題與負責人</h2><p>章節名稱：待填｜姓名：待填｜學號：待填</p><h2>核心概念</h2><p>待填：用自己的話說明技術原理、重要概念及適用情境。</p><h2>自製概念圖</h2><p>待填：插入自製圖與圖說，註明使用的素材來源。例：&lt;img src="images/diagram.png" alt="圖的文字說明"&gt;</p><h2>比較或結構化摘要</h2><table><tr><th>比較項目</th><th>方法 A</th><th>方法 B</th></tr><tr><td>待填</td><td>待填</td><td>待填</td></tr></table><p>表格資料來源：待填。</p><h2>實際應用</h2><ol><li>案例一：待填；來源與支持的主張：待填。</li><li>案例二：待填；來源與支持的主張：待填。</li></ol></section><section><h2>延伸閱讀：至少五項附註資源</h2><p>每項須附完整標題、作者／組織、類型、年份（如有）、有效 DOI／網址、支持概念和閱讀理由。至少一項須為權威技術資料。</p><ol><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li><li>待填：標題｜作者／組織｜類型與年份｜DOI／網址｜支持概念｜閱讀理由</li></ol></section><section><h2>與其他章節的關係</h2><ul><li><a href="section-1.html">第 1 章</a>：待填兩者之間的具體概念關係。</li><li><a href="section-2.html">第 2 章</a>：待填兩者之間的具體概念關係。</li></ul><h2>學習反思</h2><p>待填：約 100–150 字；包含主要心得、一項限制或常見誤解、以及一項已查證的主張及其來源。</p><h2>AI and Source Use</h2><p>待填：使用的 AI 工具與用途；若未使用也請註明，並說明如何查證資料。</p></section></main><footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Section 5｜Generative AI for Multimedia｜Multimedia Learning Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+    <h1>Section 5｜Generative AI for Multimedia</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="requirements.html">Requirements</a>
+      <a href="github-guide.html">GitHub Guide</a>
+      <a href="resources.html">Resource Library</a>
+      <a href="contributions.html">Contributions</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Section Topic & Author</h2>
+      <p>Section Title: Generative AI for Multimedia｜Name: Aye Sandar Hlaing｜Student ID: [Your Student ID]</p>
+
+      <h2>Core Concepts</h2>
+      <p><strong>Image and Video Generation:</strong> Unlike traditional multimedia systems that compress or analyze existing files, generative AI learns the underlying probability distribution of visual data to synthesize entirely new pixels and video frames. While image generation focuses on spatial coherence (object shapes, textures, and lighting), video generation adds temporal modeling—such as 3D convolutions or temporal attention—to ensure objects move smoothly and consistently from frame to frame without flickering.</p>
+      <p><strong>The Diffusion Process:</strong> Modern visual synthesis relies heavily on diffusion models, which operate in two phases. During the <em>forward diffusion</em> process, Gaussian noise is gradually added to training images until only pure random noise remains. During the <em>reverse denoising</em> process, a neural network (commonly a U-Net or Diffusion Transformer) learns to predict and subtract that noise step-by-step, reconstructing a clear image from random noise. Latent Diffusion Models (LDMs) make this process computationally practical by compressing images into a smaller latent space before denoising.</p>
+      <p><strong>Text-Conditioned Generation:</strong> To control what the model creates, text prompts are passed through a pretrained language or vision-language encoder (such as CLIP or T5) to produce numerical text embeddings. These embeddings are injected into the denoising network via <em>cross-attention</em> layers, aligning specific words in the prompt with corresponding spatial regions during image synthesis.</p>
+      <p><strong>Generation vs. Recognition:</strong> Recognition tasks (classification, detection, and segmentation) are discriminative—they map high-dimensional multimedia inputs into compact labels or masks. Generative AI reverses this direction, mapping compact conditioning prompts and random noise back into complex, high-dimensional multimedia outputs.</p>
+
+      <h2>Student-Created Concept Diagram</h2>
+      <p>
+        <img src="images/section5-diffusion.png" alt="Text-Conditioned Latent Diffusion Pipeline showing text prompt encoding, iterative U-Net denoising in latent space, and VAE decoding into an image">
+      </p>
+      <p><em>Figure 1:</em> Text-Conditioned Latent Diffusion workflow. Diagram created by Aye Sandar Hlaing, adapted from the Latent Diffusion architecture in Rombach et al. (2022).</p>
+
+      <h2>Structured Comparison: Recognition vs. Generative Multimedia AI</h2>
+      <table>
+        <tr>
+          <th>Comparison Dimension</th>
+          <th>Recognition / Discriminative AI (Sections 2–4)</th>
+          <th>Generative Multimedia AI (Section 5)</th>
+        </tr>
+        <tr>
+          <td>Primary Objective</td>
+          <td>Analyze, classify, localize, or transcribe existing media</td>
+          <td>Synthesize novel images, audio, or video frames</td>
+        </tr>
+        <tr>
+          <td>Input → Output Mapping</td>
+          <td>High-dimensional media → Low-dimensional labels/masks</td>
+          <td>Text prompt + random noise → High-dimensional media</td>
+        </tr>
+        <tr>
+          <td>Core Architectures</td>
+          <td>CNNs, Vision Transformers (ViT), Spectrogram encoders</td>
+          <td>Latent Diffusion Models (U-Net / DiT), VAEs, Autoregressive models</td>
+        </tr>
+        <tr>
+          <td>Key Evaluation Challenge</td>
+          <td>Classification accuracy, IoU, or Word Error Rate against ground truth</td>
+          <td>Perceptual realism, text-prompt alignment, and temporal consistency</td>
+        </tr>
+      </table>
+      <p>Table sources: Synthesized from Ho et al. (2020) and Rombach et al. (2022).</p>
+
+      <h2>Real-World Applications</h2>
+      <ol>
+        <li>
+          <strong>Text-to-Image Content Creation and Design Prototyping:</strong> Latent diffusion systems such as Stable Diffusion allow designers and educators to generate custom visual assets, storyboard frames, and layout variations directly from text descriptions on consumer GPUs. Source & supported claim: Rombach et al. (2022) demonstrated that operating diffusion in a compressed latent space reduces training and inference compute requirements while preserving high-resolution synthesis quality.
+        </li>
+        <li>
+          <strong>Text-to-Video Pre-Visualization and Media Editing:</strong> Generative video diffusion models synthesize short video clips from text prompts or reference frames for film pre-visualization and dynamic visual effects. Source & supported claim: Ho et al. (2022), <em>Video Diffusion Models</em>, extended image diffusion architectures with factorized space-time attention to generate temporally coherent video sequences.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Further Reading: Annotated Resources</h2>
+      <ol>
+        <li>
+          <strong>Denoising Diffusion Probabilistic Models</strong>｜Jonathan Ho, Ajay Jain, and Pieter Abbeel｜Conference Paper (NeurIPS), 2020｜<a href="https://arxiv.org/abs/2006.11239" target="_blank">https://arxiv.org/abs/2006.11239</a>｜Supports: Core diffusion concept (forward noising and reverse denoising)｜Why read it: This foundational paper establishes the mathematical formulation and simplified training objective that made modern diffusion models competitive with GANs for high-quality image synthesis.
+        </li>
+        <li>
+          <strong>High-Resolution Image Synthesis with Latent Diffusion Models</strong>｜Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer｜Conference Paper (CVPR), 2022｜<a href="https://arxiv.org/abs/2112.10752" target="_blank">https://arxiv.org/abs/2112.10752</a>｜Supports: Latent diffusion efficiency and cross-attention text conditioning｜Why read it: Explains the architecture behind Stable Diffusion, showing how perceptual compression and cross-attention enable text-guided generation without prohibitive pixel-space computation.
+        </li>
+        <li>
+          <strong>Learning Transferable Visual Models From Natural Language Supervision (CLIP)</strong>｜Alec Radford et al. (OpenAI)｜Conference Paper (ICML), 2021｜<a href="https://arxiv.org/abs/2103.00020" target="_blank">https://arxiv.org/abs/2103.00020</a>｜Supports: Text-conditioned generation and shared text-image embedding spaces｜Why read it: Clarifies how text encoders map natural language prompts into vector representations aligned with visual concepts, which text-to-image generators rely on to interpret user prompts.
+        </li>
+        <li>
+          <strong>The Illustrated Stable Diffusion</strong>｜Jay Alammar｜Technical Tutorial / Visual Guide, 2022｜<a href="https://jalammar.github.io/illustrated-stable-diffusion/" target="_blank">https://jalammar.github.io/illustrated-stable-diffusion/</a>｜Supports: End-to-end visual intuition of text encoding, U-Net denoising, and VAE decoding｜Why read it: Translates dense equations from diffusion papers into clear, step-by-step visual diagrams ideal for students learning how tensors flow through each stage of generation.
+        </li>
+        <li>
+          <strong>Hugging Face Diffusers Documentation</strong>｜Hugging Face｜Official Software Documentation, 2024｜<a href="https://huggingface.co/docs/diffusers/index" target="_blank">https://huggingface.co/docs/diffusers/index</a>｜Supports: Practical pipeline components (schedulers, UNet2D/3D, and VAE decoders)｜Why read it: Provides modular, inspectable reference implementations of diffusion schedulers and pipelines so learners can connect theoretical denoising steps to real software architectures.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Connections to Other Sections</h2>
+      <ul>
+        <li>
+          <a href="section-1.html">Section 1 (Fundamentals of Multimedia AI)</a>: Generative AI builds directly on the deep neural network training, representation learning, and pretrained foundation model principles introduced in Section 1, shifting the objective from prediction to data synthesis.
+        </li>
+        <li>
+          <a href="section-6.html">Section 6 (Applications, Evaluation, and Limitations)</a>: While this section explains how generative models synthesize images and video, Section 6 examines how generated outputs are evaluated and addresses critical deployment risks including copyright, deepfake misuse, and dataset bias.
+        </li>
+      </ul>
+
+      <h2>Learning Reflection</h2>
+      <p>Working on this section clarified how diffusion models break a complex generation task into many small, manageable denoising steps rather than producing an entire image in a single pass. A common misconception is that generative models store and copy-paste fragments of training images; in reality, they learn statistical patterns in latent space to synthesize novel combinations, though they can still struggle with fine text rendering or exact object counts. One verified technical claim from Rombach et al. (2022) is that training diffusion models in a learned latent space significantly lowers computational requirements compared to pixel-space diffusion while maintaining competitive visual fidelity.</p>
+
+      <h2>AI and Source Use</h2>
+      <p>Generative AI (Gemini) was used to help organize the section outline, refine HTML structure, and check clarity against the project rubric. All technical explanations, equations, and resource claims were independently verified against the primary arXiv papers (Ho et al., 2020; Rombach et al., 2022; Radford et al., 2021) and official Hugging Face documentation before publication.</p>
+    </section>
+  </main>
+
+  <footer>Introduction to Multimedia Communications · Topic 4: Artificial Intelligence for Multimedia</footer>
+</body>
+</html>
