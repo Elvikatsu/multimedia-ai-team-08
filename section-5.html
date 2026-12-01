@@ -22,20 +22,19 @@
   <main>
     <section>
       <h2>Section Topic & Author</h2>
-      <p>Section Title: Generative AI for Multimedia｜Name: Aye Sandar Hlaing｜Student ID: [Your Student ID]</p>
+      <p>Section Title: Generative AI for Multimedia｜Name: Sandar｜Student ID: 1123746 </p>
 
       <h2>Core Concepts</h2>
-      <p><strong>Image and Video Generation:</strong> Unlike traditional multimedia systems that compress or analyze existing files, generative AI learns the underlying probability distribution of visual data to synthesize entirely new pixels and video frames. While image generation focuses on spatial coherence (object shapes, textures, and lighting), video generation adds temporal modeling—such as 3D convolutions or temporal attention—to ensure objects move smoothly and consistently from frame to frame without flickering.</p>
+      <p><strong>Image and Video Generation:</strong> Unlike traditional multimedia systems that compress or analyze existing files, generative AI learns the underlying probability distribution of visual data to synthesize entirely new pixels and video frames. While image generation focuses on spatial coherence (object shapes, textures, and lighting), video generation adds temporal modeling such as 3D convolutions or temporal attention to ensure objects move smoothly and consistently from frame to frame without flickering.</p>
       <p><strong>The Diffusion Process:</strong> Modern visual synthesis relies heavily on diffusion models, which operate in two phases. During the <em>forward diffusion</em> process, Gaussian noise is gradually added to training images until only pure random noise remains. During the <em>reverse denoising</em> process, a neural network (commonly a U-Net or Diffusion Transformer) learns to predict and subtract that noise step-by-step, reconstructing a clear image from random noise. Latent Diffusion Models (LDMs) make this process computationally practical by compressing images into a smaller latent space before denoising.</p>
       <p><strong>Text-Conditioned Generation:</strong> To control what the model creates, text prompts are passed through a pretrained language or vision-language encoder (such as CLIP or T5) to produce numerical text embeddings. These embeddings are injected into the denoising network via <em>cross-attention</em> layers, aligning specific words in the prompt with corresponding spatial regions during image synthesis.</p>
       <p><strong>Generation vs. Recognition:</strong> Recognition tasks (classification, detection, and segmentation) are discriminative—they map high-dimensional multimedia inputs into compact labels or masks. Generative AI reverses this direction, mapping compact conditioning prompts and random noise back into complex, high-dimensional multimedia outputs.</p>
 
       <h2>Student-Created Concept Diagram</h2>
-      <p>
-        <img src="images/section5-diffusion.png" alt="Text-Conditioned Latent Diffusion Pipeline showing text prompt encoding, iterative U-Net denoising in latent space, and VAE decoding into an image">
-      </p>
-      <p><em>Figure 1:</em> Text-Conditioned Latent Diffusion workflow. Diagram created by Aye Sandar Hlaing, adapted from the Latent Diffusion architecture in Rombach et al. (2022).</p>
-
+<figure>
+  <img src="section5-diffusion.jpg" alt="Text-Conditioned Latent Diffusion Pipeline showing text prompt encoding, iterative U-Net denoising in latent space, and VAE decoding into an image">
+  <figcaption><em>Figure 1:</em> Text-Conditioned Latent Diffusion workflow. Diagram generated with Gemini based on student design specifications, adapted from Rombach et al. (2022).</figcaption>
+</figure>
       <h2>Structured Comparison: Recognition vs. Generative Multimedia AI</h2>
       <table>
         <tr>
