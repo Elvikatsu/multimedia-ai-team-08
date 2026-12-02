@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An introduction to Speech and Audio Intelligence: concepts, workflow, comparisons, applications, resources, and reflection.">
+  <title>Speech and Audio Intelligence</title>
+  <style>
+    :root {
+      --ink: #182235; --muted: #596579; --paper: #f5f7fb; --card: #ffffff;
+      --accent: #2457c5; --accent-soft: #eaf0ff; --line: #dce3ef;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    header { padding: 3.5rem 1.25rem; color: white;
+      background: linear-gradient(125deg, #14264b, #2457c5); }
+    header .wrap, main { max-width: 1050px; margin: auto; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; opacity: .85; }
+    h1 { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.1; margin: .5rem 0 1rem; }
+    header p { max-width: 760px; margin: 0; color: #e8edff; }
+    main { padding: 1.5rem 1.1rem 4rem; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: clamp(1.1rem, 3vw, 2rem); margin: 1.2rem 0; box-shadow: 0 5px 18px #15264b0a; }
+    h2 { margin-top: 0; font-size: 1.55rem; }
+    h3 { margin-bottom: .35rem; font-size: 1.08rem; }
+    p { margin-top: .45rem; }
+    .lead { font-size: 1.08rem; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .mini { background: #f7f9fe; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+    .tag { display: inline-block; color: var(--accent); background: var(--accent-soft);
+      border-radius: 999px; padding: .15rem .6rem; font-size: .8rem; font-weight: 650; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .55rem; margin: 1.3rem 0; }
+    .step { min-width: 130px; text-align: center; padding: .85rem .7rem; border-radius: 12px;
+      background: var(--accent-soft); border: 1px solid #cbd8fb; font-weight: 650; }
+    .arrow { color: var(--accent); font-size: 1.35rem; font-weight: 800; }
+    .caption { color: var(--muted); font-size: .9rem; text-align: center; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 680px; }
+    th, td { border: 1px solid var(--line); padding: .8rem; text-align: left; vertical-align: top; }
+    th { background: #edf2ff; }
+    tr:nth-child(even) td { background: #fafbfe; }
+    a { color: var(--accent); overflow-wrap: anywhere; }
+    .resource { padding: 1rem 0; border-top: 1px solid var(--line); }
+    .resource:first-of-type { border-top: 0; }
+    .resource p { margin: .25rem 0; }
+    .note { border-left: 4px solid var(--accent); background: #f2f6ff; padding: .8rem 1rem; border-radius: 0 10px 10px 0; }
+    footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .9rem; }
+    @media (max-width: 560px) { header { padding: 2.5rem 1.1rem; } .arrow { transform: rotate(90deg); } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Final Project · Part 4</div>
+    <h1>Speech and Audio Intelligence</h1>
+    <p>How computers process spoken language and other sounds to recognize words, understand audio information, and produce speech.</p>
+  </div>
+</header>
+
+<main>
+  <section id="explanation">
+    <span class="tag">2 · Original explanation</span>
+    <h2>What is Speech and Audio Intelligence?</h2>
+    <p class="lead">Speech and Audio Intelligence is an area of artificial intelligence that enables computers to analyze, interpret, and generate information from sound.</p>
+    <p>Speech is a special kind of audio because it carries language. A speech system may convert a person's spoken words into written text, identify which speaker is talking, or generate a spoken response from text. Audio intelligence is broader: it can also detect sounds such as a dog barking, a car horn, music, alarms, or unusual machine noise.</p>
+    <div class="grid">
+      <div class="mini"><h3>Automatic Speech Recognition (ASR)</h3><p>Converts spoken words into text. For example, a phone can turn a voice message into a written transcript.</p></div>
+      <div class="mini"><h3>Speaker Recognition</h3><p>Analyzes voice characteristics to determine whether a voice matches a known speaker or to distinguish speakers in a recording. It is not the same as recognizing the words.</p></div>
+      <div class="mini"><h3>Text-to-Speech (TTS)</h3><p>Converts written text into synthesized spoken audio, such as the voice used by a screen reader or navigation system.</p></div>
+      <div class="mini"><h3>Audio Event Recognition</h3><p>Identifies non-speech sounds, such as alarms, glass breaking, animal sounds, or equipment noise.</p></div>
+    </div>
+    <h3>Key concepts behind the technology</h3>
+    <p><strong>Sound waves and digital audio:</strong> A microphone captures sound and converts it into an electrical signal. A computer samples that signal many times per second and stores the measurements as digital audio. The sample rate describes how many samples are recorded each second.</p>
+    <p><strong>Features and patterns:</strong> Systems analyze properties such as frequency, loudness, timing, and changes in the sound signal. Machine-learning models learn patterns from many examples and use them to make predictions.</p>
+    <p><strong>Language context:</strong> In speech recognition, the system uses acoustic information together with learned language patterns to choose likely words. Context helps, but it can also lead to errors when a name, accent, or unusual phrase is unfamiliar.</p>
+  </section>
+
+  <section id="illustration">
+    <span class="tag">3 · Student-created illustration</span>
+    <h2>How speech recognition works</h2>
+    <p>The diagram below shows a simplified speech-to-text process. Real systems may use different model architectures and additional processing steps.</p>
+    <div class="flow" role="img" aria-label="Speech input flows through digital audio processing, feature or representation extraction, a recognition model, and produces text output.">
+      <div class="step">1. Spoken voice<br><small>Microphone</small></div><div class="arrow">→</div>
+      <div class="step">2. Digital audio<br><small>Sampling</small></div><div class="arrow">→</div>
+      <div class="step">3. Audio patterns<br><small>Features / representations</small></div><div class="arrow">→</div>
+      <div class="step">4. AI model<br><small>Speech recognition</small></div><div class="arrow">→</div>
+      <div class="step">5. Text output<br><small>Transcript</small></div>
+    </div>
+    <p class="caption">Figure 1. Student-created process diagram of a typical automatic speech recognition pipeline.</p>
+    <p class="note"><strong>Example:</strong> When someone says, “Please call me tomorrow,” the microphone captures the sound, the system analyzes the audio patterns, and the recognition model predicts the words to display as text.</p>
+  </section>
+
+  <section id="synthesis">
+    <span class="tag">4 · Structured synthesis</span>
+    <h2>Comparison of major speech and audio tasks</h2>
+    <p>These technologies all work with sound, but they have different inputs, goals, and outputs.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Technology</th><th>Input</th><th>Main purpose</th><th>Output</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Speech recognition (ASR)</td><td>Spoken audio</td><td>Identify the words being spoken</td><td>Written text</td><td>Automatic meeting transcription</td></tr>
+          <tr><td>Speaker recognition</td><td>Voice recording</td><td>Compare or identify a speaker</td><td>Speaker match / identity score</td><td>Voice biometric verification</td></tr>
+          <tr><td>Text-to-speech (TTS)</td><td>Written text</td><td>Produce spoken language</td><td>Generated audio</td><td>Screen reader speaking webpage text</td></tr>
+          <tr><td>Audio event recognition</td><td>General audio</td><td>Detect or classify sounds</td><td>Sound labels / alerts</td><td>Detecting a smoke alarm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Technical summary</h3>
+    <ul>
+      <li><strong>Accuracy:</strong> Speech recognition is often evaluated using word error rate (WER), which compares a transcript with a reference transcript.</li>
+      <li><strong>Speaker recognition:</strong> Systems are evaluated on how reliably they distinguish speakers, including under different recording conditions.</li>
+      <li><strong>Latency:</strong> Streaming recognition can return partial results while a person is still speaking; offline processing can analyze a completed recording.</li>
+      <li><strong>Audio quality:</strong> Background noise, microphone quality, overlapping voices, accents, and speaking speed can affect performance.</li>
+    </ul>
+    <p class="note">A high confidence score does not guarantee that every word is correct. Important transcripts and identity decisions should be checked, especially in high-stakes situations.</p>
+  </section>
+
+  <section id="applications">
+    <span class="tag">5 · Applications</span>
+    <h2>Real-world applications</h2>
+    <div class="grid">
+      <div class="mini">
+        <h3>1. Accessibility and education</h3>
+        <p>Speech recognition can create captions and transcripts for lectures, meetings, and videos. This can help people who are deaf or hard of hearing, and can also help learners review spoken information. Text-to-speech can read digital content aloud for people who prefer or need audio access.</p>
+        <p><strong>Supporting source:</strong> The <a href="https://w3c.github.io/speech-api/" target="_blank" rel="noopener">W3C Web Speech API draft</a> describes browser features for speech recognition and speech synthesis.</p>
+      </div>
+      <div class="mini">
+        <h3>2. Customer service and voice assistants</h3>
+        <p>Voice assistants and automated customer-service systems use speech recognition to understand spoken requests. They can then search for information, perform an action, or respond using synthesized speech. Streaming recognition is useful when a system needs to respond during a conversation.</p>
+        <p><strong>Supporting source:</strong> <a href="https://docs.cloud.google.com/speech-to-text/docs/overview" target="_blank" rel="noopener">Google Cloud Speech-to-Text documentation</a> explains synchronous, asynchronous, and streaming recognition.</p>
+      </div>
+      <div class="mini">
+        <h3>3. Voice biometrics and security</h3>
+        <p>Speaker recognition can compare a voice sample with a previously enrolled voice. It may be used as one signal in identity verification or forensic investigation, but a voice match should not automatically be treated as proof of identity.</p>
+        <p><strong>Supporting source:</strong> <a href="https://www.nist.gov/programs-projects/speaker-and-language-recognition" target="_blank" rel="noopener">NIST's Speaker and Language Recognition program</a> describes research and evaluations of speaker recognition technology.</p>
+      </div>
+      <div class="mini">
+        <h3>4. Monitoring machines and environments</h3>
+        <p>Audio event recognition can monitor sounds from equipment or public spaces. A system may flag an unusual machine sound for inspection or detect an alarm. This can support monitoring, although alerts need validation to avoid false alarms.</p>
+        <p><strong>Supporting concept:</strong> Digital audio analysis and machine-learning classification can be applied to non-speech sounds as well as speech.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources">
+    <span class="tag">6 · Annotated resources</span>
+    <h2>Resources for further learning</h2>
+    <p>Each resource below has a different purpose. The research paper and NIST material provide technical or scientific grounding, while the documentation helps explain practical implementation.</p>
+
+    <article class="resource">
+      <h3>1. “wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations”</h3>
+      <p><strong>Authors:</strong> Alexei Baevski, Henry Zhou, Abdelrahman Mohamed, and Michael Auli · <strong>Type/year:</strong> Scientific conference paper, NeurIPS 2020.</p>
+      <p><strong>Link:</strong> <a href="https://proceedings.neurips.cc/paper/2020/hash/92d1e1eb1cd6f9fba3227870bb6d7f07-Abstract.html" target="_blank" rel="noopener">NeurIPS paper page</a> · <strong>DOI:</strong> No DOI listed on the proceedings page.</p>
+      <p><strong>Concept supported:</strong> Self-supervised learning of speech representations and modern speech recognition.</p>
+      <p><strong>Why open it:</strong> It shows how a model can learn useful patterns from large amounts of unlabeled speech audio and then be adapted using transcribed examples.</p>
+    </article>
+
+    <article class="resource">
+      <h3>2. “Web Speech API”</h3>
+      <p><strong>Organization:</strong> W3C Community Group · <strong>Type/year:</strong> Draft Community Group Report, 2026.</p>
+      <p><strong>Link:</strong> <a href="https://w3c.github.io/speech-api/" target="_blank" rel="noopener">Web Speech API specification draft</a>.</p>
+      <p><strong>Concept supported:</strong> Browser-based speech recognition and text-to-speech.</p>
+      <p><strong>Why open it:</strong> It explains how web developers can add speech input and spoken output to webpages. It is a draft report, not a final W3C Recommendation.</p>
+    </article>
+
+    <article class="resource">
+      <h3>3. “Cloud Speech-to-Text overview”</h3>
+      <p><strong>Organization:</strong> Google Cloud · <strong>Type/year:</strong> Technical documentation, continuously updated.</p>
+      <p><strong>Link:</strong> <a href="https://docs.cloud.google.com/speech-to-text/docs/overview" target="_blank" rel="noopener">Google Cloud Speech-to-Text overview</a>.</p>
+      <p><strong>Concept supported:</strong> Transcription, synchronous and asynchronous processing, streaming recognition, and confidence values.</p>
+      <p><strong>Why open it:</strong> It provides a practical explanation of how speech recognition services accept audio and return text, including different processing modes.</p>
+    </article>
+
+    <article class="resource">
+      <h3>4. “Speaker and Language Recognition”</h3>
+      <p><strong>Organization:</strong> National Institute of Standards and Technology (NIST) · <strong>Type/year:</strong> Government research program page; updated August 6, 2026.</p>
+      <p><strong>Link:</strong> <a href="https://www.nist.gov/programs-projects/speaker-and-language-recognition" target="_blank" rel="noopener">NIST Speaker and Language Recognition</a>.</p>
+      <p><strong>Concept supported:</strong> Speaker recognition, language recognition, evaluation, and voice biometrics.</p>
+      <p><strong>Why open it:</strong> It introduces how researchers evaluate speaker recognition systems and why performance measurement matters in applications such as biometrics and forensics.</p>
+    </article>
+
+    <article class="resource">
+      <h3>5. “Two Decades of Speaker Recognition Evaluation at the National Institute of Standards and Technology”</h3>
+      <p><strong>Authors:</strong> Craig S. Greenberg, Seyed Omid Sadjadi, Lisa Mason, and Douglas A. Reynolds · <strong>Type/year:</strong> Journal article, <em>Computer Speech &amp; Language</em>, 2020.</p>
+      <p><strong>Link:</strong> <a href="https://www.nist.gov/publications/two-decades-speaker-recognition-evaluation-national-institute-standards-and-technology" target="_blank" rel="noopener">NIST publication record and paper access</a>.</p>
+      <p><strong>Concept supported:</strong> Evaluation of speaker recognition technology and voice biometrics.</p>
+      <p><strong>Why open it:</strong> It gives historical and technical context for how speaker recognition systems have been tested and compared over time.</p>
+    </article>
+
+    <article class="resource">
+      <h3>6. “librosa: Audio and Music Signal Analysis in Python”</h3>
+      <p><strong>Authors:</strong> Brian McFee and contributors · <strong>Type/year:</strong> Scientific software paper, Journal of Open Source Software, 2015.</p>
+      <p><strong>Link:</strong> <a href="https://doi.org/10.21105/joss.00017" target="_blank" rel="noopener">https://doi.org/10.21105/joss.00017</a>.</p>
+      <p><strong>Concept supported:</strong> Digital audio analysis and extracting useful audio features.</p>
+      <p><strong>Why open it:</strong> It introduces a widely used Python library for analyzing audio signals, which helps connect the theory of audio features with practical programming.</p>
+    </article>
+  </section>
+
+  <section id="connections">
+    <span class="tag">7 · Connections</span>
+    <h2>Connections to other project topics</h2>
+    <p>Speech and Audio Intelligence connects with other areas of computing because it uses data processing, machine learning, and human-computer interaction.</p>
+    <ul>
+      <li><strong>Connection to Part 1 — [replace with teammate's topic]:</strong> Speech systems first convert sound into digital data. This connects to the fundamentals of data representation and signal processing because a computer must represent and process the audio before a model can interpret it. <em>Page link to update:</em> <code>../part1/index.html</code>.</li>
+      <li><strong>Connection to Part 3 — [replace with teammate's topic]:</strong> Speech recognition and audio classification use machine-learning models to identify patterns and make predictions. This is conceptually related to other AI systems that learn from examples and classify input data. <em>Page link to update:</em> <code>../part3/index.html</code>.</li>
+    </ul>
+    <p class="note"><strong>Important:</strong> Replace “Part 1” and “Part 3,” the topic descriptions, and the example paths with the actual teammate page titles and GitHub file paths. These are contextual links, not just menu links.</p>
+  </section>
+
+  <section id="reflection">
+    <span class="tag">8 · Reflection</span>
+    <h2>What I learned</h2>
+    <p>From studying Speech and Audio Intelligence, I learned that computers can do more than record sound. They can turn speech into text, compare voice patterns, create spoken responses, and recognize sounds in the environment. I also learned that different tasks need different models and that audio quality and context can affect the results.</p>
+    <p><strong>One limitation or misconception:</strong> I initially thought speech recognition could understand every spoken word accurately. However, it can make mistakes when there is background noise, overlapping speech, unfamiliar names, or accents that are not well represented in its training data. A generated transcript should therefore be checked when accuracy is important.</p>
+    <p><strong>Verified claim:</strong> Google Cloud's technical documentation confirms that its Speech-to-Text service supports streaming recognition and can provide interim results while audio is being captured. This supports the claim that some speech recognition systems can work in near real time. <a href="https://docs.cloud.google.com/speech-to-text/docs/overview" target="_blank" rel="noopener">Source: Google Cloud Speech-to-Text overview</a>.</p>
+  </section>
+</main>
+
+<footer>
+  Speech and Audio Intelligence · Final Project · Part 4
+</footer>
+</body>
+</html>
