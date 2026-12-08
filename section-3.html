@@ -291,40 +291,36 @@ Different colors can represent different classes or instances.
 <h2>3. Image Segmentation Workflow</h2>
 
 <p>
-The following diagram illustrates a simplified segmentation
-process using a pretrained AI model.
+A typical segmentation system transforms an image into a pixel-level mask.
+The exact implementation depends on the model, but the main stages can be
+understood as preprocessing, feature extraction, prediction, and output refinement.
 </p>
 
 <div class="diagram">
 <div class="flow">
-<div class="flow-box">
-<strong>Input Image</strong>
-<p class="note">Original photograph</p>
-</div>
+<div class="flow-box"><strong>1. Input Image</strong><p class="note">Original photograph</p></div>
 <div class="arrow">→</div>
-<div class="flow-box">
-<strong>AI Model</strong>
-<p class="note">Feature extraction and prediction</p>
-</div>
+<div class="flow-box"><strong>2. Preprocessing</strong><p class="note">Resize and normalize</p></div>
 <div class="arrow">→</div>
-<div class="flow-box">
-<strong>Segmentation Mask</strong>
-<p class="note">Pixel-level labels</p>
-</div>
+<div class="flow-box"><strong>3. Feature Extraction</strong><p class="note">Learn edges, textures, shapes, and context</p></div>
+<div class="arrow">→</div>
+<div class="flow-box"><strong>4. Prediction</strong><p class="note">Estimate a label for each pixel</p></div>
+<div class="arrow">→</div>
+<div class="flow-box"><strong>5. Segmentation Mask</strong><p class="note">Pixel-level result</p></div>
 </div>
 </div>
 
 <p class="note">
-Figure 2. Student-created conceptual workflow.
+Figure 2. Student-created conceptual workflow. The stages are simplified; actual model architectures may combine or repeat some operations.
 </p>
 
-<p>
-First, the model receives an input image. Next, it extracts
-visual features such as edges, textures, and shapes. The model
-then predicts pixel-level labels or object masks. Finally,
-the segmentation output shows the regions or objects identified
-in the image.
-</p>
+<ol>
+<li><strong>Input image:</strong> The system receives an image, such as a medical scan or a street photograph.</li>
+<li><strong>Preprocessing:</strong> The image may be resized and its pixel values normalized so that the input matches the model's expected format.</li>
+<li><strong>Feature extraction:</strong> Convolutional or transformer-based layers learn visual information at different scales. Early features may represent edges and textures, while deeper features represent more complex patterns and context.</li>
+<li><strong>Pixel prediction:</strong> The model estimates a class probability or object-mask value for each pixel. The output is converted into a label map or one mask per detected instance.</li>
+<li><strong>Output refinement:</strong> The result may be resized to the original image dimensions and visualized as a colored overlay. Boundary quality matters because inaccurate edges can include background pixels or remove parts of an object.</li>
+</ol>
 </section>
 
 <!-- 4. PRETRAINED MODELS -->
@@ -334,52 +330,53 @@ in the image.
 <h3>4.1 DeepLabV3+</h3>
 <span class="tag">Semantic Segmentation</span>
 <p>
-DeepLabV3+ is a semantic segmentation architecture.
-It uses an encoder-decoder structure and atrous separable
-convolution to capture features at different spatial scales.
-The decoder helps improve object boundary details.
+DeepLabV3+ is a semantic segmentation architecture with an encoder-decoder design.
+Its encoder uses atrous (dilated) convolution to capture contextual information
+without reducing the feature-map resolution as quickly as ordinary convolution
+with repeated downsampling. Atrous Spatial Pyramid Pooling (ASPP) gathers
+features at multiple effective scales. The decoder combines high-level semantic
+features with lower-level spatial features to recover sharper object boundaries.
 </p>
+<p><strong>Useful when:</strong> the task is to label every pixel by category, such as
+separating road, sky, buildings, and vegetation in a street scene.</p>
 
 <h3>4.2 Mask R-CNN</h3>
 <span class="tag">Instance Segmentation</span>
 <p>
-Mask R-CNN extends Faster R-CNN by adding a branch that
-predicts a pixel-level mask for each detected object.
-It can identify and separate multiple objects belonging
-to the same category.
+Mask R-CNN extends Faster R-CNN by adding a parallel mask-prediction branch
+to the object-detection framework. It first proposes and classifies object
+regions, then predicts a binary mask for each detected instance. This makes it
+possible to distinguish two objects that belong to the same category.
 </p>
+<p><strong>Useful when:</strong> individual objects must be counted or separated,
+such as identifying each person or vehicle in an image.</p>
 
 <h3>4.3 Segment Anything Model (SAM)</h3>
 <span class="tag">Promptable Segmentation</span>
 <p>
-SAM, developed by Meta AI, is a promptable segmentation model.
-It can generate object masks from prompts such as points
-or bounding boxes. This allows users to guide segmentation
-without manually outlining every object.
+SAM is a promptable segmentation model. A user can provide a prompt such as
+a foreground point, a bounding box, or a mask prompt, and the model generates
+a corresponding segmentation mask. Its prompt-based design supports flexible
+interactive segmentation, although the output may still need human review for
+specialized or unfamiliar images.
 </p>
+<p><strong>Useful when:</strong> a user wants to select or outline objects interactively
+without drawing every boundary manually.</p>
 
+<h3>4.4 Model Comparison</h3>
 <table>
-<tr>
-<th>Model</th>
-<th>Task</th>
-<th>Main Feature</th>
-</tr>
-<tr>
-<td>DeepLabV3+</td>
-<td>Semantic</td>
-<td>Encoder-decoder and atrous convolution</td>
-</tr>
-<tr>
-<td>Mask R-CNN</td>
-<td>Instance</td>
-<td>Separate masks for detected objects</td>
-</tr>
-<tr>
-<td>SAM</td>
-<td>Promptable</td>
-<td>Segmentation guided by user prompts</td>
-</tr>
+<tr><th>Model</th><th>Task</th><th>Input / guidance</th><th>Output</th><th>Strength</th><th>Consideration</th></tr>
+<tr><td>DeepLabV3+</td><td>Semantic</td><td>Image</td><td>Class label for each pixel</td><td>Multi-scale context and boundary refinement</td><td>Does not separate individual objects of the same class</td></tr>
+<tr><td>Mask R-CNN</td><td>Instance</td><td>Image</td><td>Detection plus an individual mask for each instance</td><td>Separates and localizes individual objects</td><td>More involved detection pipeline and computation</td></tr>
+<tr><td>SAM</td><td>Promptable</td><td>Image plus prompt</td><td>One or more prompted masks</td><td>Flexible interactive mask generation</td><td>Prompt choice and domain suitability affect the result</td></tr>
 </table>
+<p>
+The best model depends on the required output. DeepLabV3+ is appropriate for
+scene-wide category maps, Mask R-CNN is appropriate when each object instance
+must be separated, and SAM is useful for prompt-guided mask generation. These
+models solve related but not identical tasks, so their performance should be
+compared using the same dataset and a metric suitable for the task.
+</p>
 
 <p class="note">
 Sources: Chen et al. (2018), He et al. (2017), and Kirillov et al. (2023).
@@ -417,10 +414,33 @@ Dice = 2 × Intersection / (Predicted Area + Ground-Truth Area)
 </div>
 
 <p>
-Both scores range from 0 to 1. A score closer to 1 indicates
-greater overlap between the predicted mask and the reference
-mask. These metrics do not fully describe every boundary
-error, so additional evaluation measures may also be needed.
+Both scores range from 0 to 1. A score closer to 1 indicates greater overlap
+between the predicted mask and the reference mask. The following small example
+shows how the two metrics are calculated.
+</p>
+
+<h3>5.3 Worked Numerical Example</h3>
+<p>
+Assume the ground-truth mask contains 100 pixels, the predicted mask contains
+90 pixels, and 80 pixels belong to both masks. The union contains every pixel
+that appears in either mask.
+</p>
+<table>
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Ground-truth area</td><td>100 pixels</td></tr>
+<tr><td>Predicted area</td><td>90 pixels</td></tr>
+<tr><td>Intersection</td><td>80 pixels</td></tr>
+<tr><td>Union</td><td>100 + 90 − 80 = 110 pixels</td></tr>
+</table>
+<div class="formula">IoU = 80 / 110 ≈ 0.727</div>
+<div class="formula">Dice = (2 × 80) / (90 + 100) = 160 / 190 ≈ 0.842</div>
+<p>
+The Dice score is higher in this example because it weights the intersection
+against the sum of the two mask areas, whereas IoU divides by the union. Both
+indicate substantial overlap, but neither score alone explains where the errors
+occur. Boundary-sensitive measures and visual inspection can provide additional
+information. For the same pair of masks, Dice and IoU are related by
+Dice = 2 × IoU / (1 + IoU).
 </p>
 
 <p class="note">
@@ -435,12 +455,20 @@ evaluation metrics in medical image segmentation.
 
 <h3>6.1 Medical Image Analysis</h3>
 <p>
-Image segmentation helps identify anatomical structures,
-organs, and regions of interest in medical images.
-For example, U-Net was developed for biomedical image
-segmentation and uses a contracting path to capture context
-and an expanding path for precise localization.
-It provides a useful foundation for medical image analysis.
+Image segmentation helps identify anatomical structures, organs, lesions,
+and other regions of interest in medical images. U-Net, introduced for
+biomedical image segmentation, uses a contracting path to capture context
+and an expanding path to recover spatial detail. Skip connections transfer
+features from the contracting path to the corresponding expanding stages,
+helping the network localize structures.
+</p>
+<p>
+For example, a segmentation model can outline a structure in a scan so that
+its area or shape can be measured. Accurate boundaries are important: an
+over-segmented region may include surrounding tissue, while an under-segmented
+region may omit part of the target. Model output is a decision-support result
+and should be checked by qualified medical professionals rather than treated
+as an independent diagnosis.
 </p>
 
 <p>
@@ -453,13 +481,19 @@ Ronneberger et al. (2015), U-Net
 
 <h3>6.2 Autonomous Driving</h3>
 <p>
-Autonomous driving systems need to understand their
-surroundings. Semantic segmentation can label roads,
-sidewalks, vehicles, pedestrians, buildings, and other
-street-scene regions at pixel level.
-The Cityscapes dataset provides urban street images
-with pixel-level and instance-level annotations for
-research in visual scene understanding.
+Autonomous driving systems need to understand the road environment at pixel
+level. Semantic segmentation can label road surfaces, sidewalks, vehicles,
+pedestrians, buildings, traffic signs, and vegetation. The Cityscapes dataset
+provides urban street images with fine pixel-level annotations and instance
+labels for research in visual scene understanding.
+</p>
+<p>
+These labels can support tasks such as identifying drivable areas and locating
+pedestrians near a vehicle's path. Incorrect segmentation can have safety
+consequences: labeling a sidewalk as road or failing to detect part of a
+pedestrian may mislead a later perception or planning stage. Segmentation is
+therefore one component of a larger system and must be evaluated under varied
+lighting, weather, and traffic conditions.
 </p>
 
 <p>
@@ -476,12 +510,18 @@ Cordts et al. (2016), The Cityscapes Dataset
 <h2>7. Limitations of Image Segmentation</h2>
 
 <ul>
-<li><strong>Lighting:</strong> Poor lighting can make object boundaries difficult to recognize.</li>
-<li><strong>Occlusion:</strong> Objects that overlap or are partly hidden can be difficult to separate.</li>
-<li><strong>Image quality:</strong> Noise and low resolution may reduce segmentation accuracy.</li>
-<li><strong>Training data:</strong> Models may perform poorly on images that differ from their training data.</li>
-<li><strong>Computational cost:</strong> High-resolution images and complex models can require significant processing resources.</li>
+<li><strong>Lighting and appearance changes:</strong> Shadows, glare, low illumination, and changes in color can make boundaries less distinct. A model trained mostly on bright images may perform worse at night.</li>
+<li><strong>Occlusion:</strong> When objects overlap or are partly hidden, the visible pixels may not provide enough information to recover the complete object boundary. Separating touching objects can also be difficult.</li>
+<li><strong>Image quality:</strong> Blur, sensor noise, compression artifacts, and low resolution remove visual detail. Small structures may disappear or become difficult to label accurately.</li>
+<li><strong>Training-data mismatch (domain shift):</strong> A model may perform well on images similar to its training set but poorly on a different camera, environment, population, or imaging device. Diverse and representative training data are important.</li>
+<li><strong>Computational cost:</strong> High-resolution images and complex networks can require substantial memory, processing time, and hardware. This can limit real-time or embedded deployment.</li>
+<li><strong>Annotation uncertainty:</strong> Human annotators may disagree about ambiguous boundaries. Inconsistent ground-truth masks can make training and evaluation less reliable.</li>
 </ul>
+<p>
+These limitations mean that a high score on one test dataset does not guarantee
+reliable performance in every real-world environment. Testing on representative
+data and reviewing failure cases are important parts of system evaluation.
+</p>
 </section>
 
 <!-- 8. RESOURCES -->
@@ -574,18 +614,23 @@ to compare predicted masks with reference masks.
 <h2>10. Learning Reflection</h2>
 
 <p>
-Through this topic, I learned that image segmentation provides
-more detailed information than image classification and object
-detection. Semantic segmentation assigns a class to each pixel,
-while instance segmentation separates individual objects.
-I also learned how DeepLabV3+, Mask R-CNN, and SAM approach
-segmentation in different ways. One important limitation is
-that poor lighting, overlapping objects, and low image quality
-can affect the predicted masks. I also learned that IoU and
-Dice coefficient measure the overlap between predicted and
-reference masks. By reading the original U-Net paper, I
-verified that encoder-decoder networks can be used for
-biomedical image segmentation.
+Through this topic, I learned that image segmentation provides more detailed
+visual information than image classification and object detection because it
+assigns labels or masks at pixel level. I can now distinguish semantic
+segmentation, which groups pixels by category, from instance segmentation,
+which separates individual objects. Comparing DeepLabV3+, Mask R-CNN, and SAM
+helped me understand that model selection depends on the required output and
+the way the system is used.
+</p>
+<p>
+The IoU and Dice example also helped me understand how predicted masks are
+compared with reference annotations. However, a numerical score does not show
+exactly where a mask is wrong. Lighting, occlusion, image quality, and training
+data mismatch can all affect performance. The medical-imaging and autonomous-
+driving examples showed me why accurate boundaries matter in engineering
+applications. In future work, I would test a model on representative images,
+inspect its failure cases, and use more than one evaluation measure where
+appropriate.
 </p>
 </section>
 
