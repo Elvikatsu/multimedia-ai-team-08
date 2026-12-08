@@ -1,121 +1,346 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Section 5｜Generative AI for Multimedia｜Multimedia Learning Hub</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative AI for Multimedia</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1f2430; --muted:#5b6475; --line:#d9dde6; --accent:#c25a1a;
+    --card:#f5f7fb; --todo:#fff3a8; --box:#eef3fb; --box-line:#9db4d8;
+    --svg-fill:#eef3fb; --svg-stroke:#4a6fa5; --svg-accent:#c25a1a; --svg-text:#1f2430;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14171d; --fg:#e8eaf0; --muted:#9aa3b5; --line:#2e3441; --accent:#f08a4b;
+      --card:#1c2029; --todo:#5a4d00; --box:#1b2433; --box-line:#3d5580;
+      --svg-fill:#1b2433; --svg-stroke:#7da2d8; --svg-accent:#f08a4b; --svg-text:#e8eaf0;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+  header h1{font-size:2rem;line-height:1.2;margin:.2em 0 .1em}
+  header .sub{color:var(--muted);margin:0}
+  nav{margin:18px 0 8px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.92rem}
+  nav a{margin-right:14px;white-space:nowrap}
+  a{color:#1b5fb4;word-break:break-word}
+  @media (prefers-color-scheme: dark){a{color:#8db8ff}}
+  h2{font-size:1.4rem;margin:2.2em 0 .5em;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:.2em}
+  h3{font-size:1.1rem;margin:1.4em 0 .3em}
+  .todo{background:var(--todo);padding:0 .3em;border-radius:3px}
+  .authorship{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-top:16px;font-size:.95rem}
+  .authorship p{margin:.2em 0}
+  .box{background:var(--box);border-left:4px solid var(--box-line);padding:10px 16px;border-radius:4px;margin:1em 0}
+  .box p{margin:.3em 0}
+  .tablewrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:620px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  thead th{background:var(--card)}
+  caption{caption-side:top;text-align:left;font-weight:600;padding-bottom:6px}
+  figure{margin:1.2em 0}
+  figcaption{font-size:.9rem;color:var(--muted)}
+  .res{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+  .res h3{margin:0 0 .3em;font-size:1.02rem}
+  .res dl{margin:0;font-size:.95rem}
+  .res dt{font-weight:600;float:left;clear:left;width:7.2em}
+  .res dd{margin:0 0 .25em 7.6em}
+  @media (max-width:560px){.res dt{float:none;width:auto}.res dd{margin-left:0}}
+  ul{padding-left:1.2em}
+  footer{margin-top:3em;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:12px}
+</style>
 </head>
 <body>
-  <header>
-    <p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
-    <h1>Section 5｜Generative AI for Multimedia</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="requirements.html">Requirements</a>
-      <a href="github-guide.html">GitHub Guide</a>
-      <a href="resources.html">Resource Library</a>
-      <a href="contributions.html">Contributions</a>
-    </nav>
-  </header>
+<div class="wrap">
 
-  <main>
-    <section>
-      <h2>Section Topic & Author</h2>
-      <p>Section Title: Generative AI for Multimedia｜Name: Sandar｜Student ID: 1123746 </p>
+<header>
+  <p class="sub">Topic #4 &mdash; Artificial Intelligence for Multimedia</p>
+  <h1>Generative AI for Multimedia</h1>
+  <p class="sub">Image and video generation, the diffusion idea, text-conditioned generation, and how generation differs from recognition.</p>
 
-      <h2>Core Concepts</h2>
-      <p><strong>Image and Video Generation:</strong> Unlike traditional multimedia systems that compress or analyze existing files, generative AI learns the underlying probability distribution of visual data to synthesize entirely new pixels and video frames. While image generation focuses on spatial coherence (object shapes, textures, and lighting), video generation adds temporal modeling such as 3D convolutions or temporal attention to ensure objects move smoothly and consistently from frame to frame without flickering.</p>
-      <p><strong>The Diffusion Process:</strong> Modern visual synthesis relies heavily on diffusion models, which operate in two phases. During the <em>forward diffusion</em> process, Gaussian noise is gradually added to training images until only pure random noise remains. During the <em>reverse denoising</em> process, a neural network (commonly a U-Net or Diffusion Transformer) learns to predict and subtract that noise step-by-step, reconstructing a clear image from random noise. Latent Diffusion Models (LDMs) make this process computationally practical by compressing images into a smaller latent space before denoising.</p>
-      <p><strong>Text-Conditioned Generation:</strong> To control what the model creates, text prompts are passed through a pretrained language or vision-language encoder (such as CLIP or T5) to produce numerical text embeddings. These embeddings are injected into the denoising network via <em>cross-attention</em> layers, aligning specific words in the prompt with corresponding spatial regions during image synthesis.</p>
-      <p><strong>Generation vs. Recognition:</strong> Recognition tasks (classification, detection, and segmentation) are discriminative—they map high-dimensional multimedia inputs into compact labels or masks. Generative AI reverses this direction, mapping compact conditioning prompts and random noise back into complex, high-dimensional multimedia outputs.</p>
+  <!-- EDIT: replace the three highlighted placeholders -->
+  <div class="authorship">
+    <p><strong>Author:</strong> <span class="todo">[Your Name]</span> &nbsp;|&nbsp; <strong>Student ID:</strong> <span class="todo">[Your Student ID]</span></p>
+    <p><strong>Section ownership:</strong> Student 5 &mdash; &ldquo;Generative AI for Multimedia&rdquo; (Topic #4)</p>
+    <p><strong>Connects to:</strong> <a href="#links">Fundamentals of Multimedia AI (Student 1)</a>, <a href="#links">Applications, Evaluation, and Limitations (Student 6)</a></p>
+  </div>
 
-      <h2>Student-Created Concept Diagram</h2>
-<figure>
-  <img src="section5-diffusion.jpg" alt="Text-Conditioned Latent Diffusion Pipeline" style="width: 650px !important; max-width: 100% !important; height: auto !important; display: block; margin: 16px auto;">
-  <figcaption><em>Figure 1:</em> Text-Conditioned Latent Diffusion workflow. Diagram generated with Gemini based on student design specifications, adapted from Rombach et al. (2022).</figcaption>
-</figure>
-      <h2>Structured Comparison: Recognition vs. Generative Multimedia AI</h2>
-      <table>
-        <tr>
-          <th>Comparison Dimension</th>
-          <th>Recognition / Discriminative AI (Sections 2–4)</th>
-          <th>Generative Multimedia AI (Section 5)</th>
-        </tr>
-        <tr>
-          <td>Primary Objective</td>
-          <td>Analyze, classify, localize, or transcribe existing media</td>
-          <td>Synthesize novel images, audio, or video frames</td>
-        </tr>
-        <tr>
-          <td>Input → Output Mapping</td>
-          <td>High-dimensional media → Low-dimensional labels/masks</td>
-          <td>Text prompt + random noise → High-dimensional media</td>
-        </tr>
-        <tr>
-          <td>Core Architectures</td>
-          <td>CNNs, Vision Transformers (ViT), Spectrogram encoders</td>
-          <td>Latent Diffusion Models (U-Net / DiT), VAEs, Autoregressive models</td>
-        </tr>
-        <tr>
-          <td>Key Evaluation Challenge</td>
-          <td>Classification accuracy, IoU, or Word Error Rate against ground truth</td>
-          <td>Perceptual realism, text-prompt alignment, and temporal consistency</td>
-        </tr>
-      </table>
-      <p>Table sources: Synthesized from Ho et al. (2020) and Rombach et al. (2022).</p>
+  <nav aria-label="On this page">
+    <a href="#explain">Explanation</a>
+    <a href="#diagram">Diagram</a>
+    <a href="#compare">Comparison</a>
+    <a href="#apps">Applications</a>
+    <a href="#resources">Resources</a>
+    <a href="#links">Related pages</a>
+    <a href="#reflection">Reflection</a>
+  </nav>
+</header>
 
-      <h2>Real-World Applications</h2>
-      <ol>
-        <li>
-          <strong>Text-to-Image Content Creation and Design Prototyping:</strong> Latent diffusion systems such as Stable Diffusion allow designers and educators to generate custom visual assets, storyboard frames, and layout variations directly from text descriptions on consumer GPUs. Source & supported claim: Rombach et al. (2022) demonstrated that operating diffusion in a compressed latent space reduces training and inference compute requirements while preserving high-resolution synthesis quality.
-        </li>
-        <li>
-          <strong>Text-to-Video Pre-Visualization and Media Editing:</strong> Generative video diffusion models synthesize short video clips from text prompts or reference frames for film pre-visualization and dynamic visual effects. Source & supported claim: Ho et al. (2022), <em>Video Diffusion Models</em>, extended image diffusion architectures with factorized space-time attention to generate temporally coherent video sequences.
-        </li>
-      </ol>
-    </section>
+<main>
 
-    <section>
-      <h2>Further Reading: Annotated Resources</h2>
-      <ol>
-        <li>
-          <strong>Denoising Diffusion Probabilistic Models</strong>｜Jonathan Ho, Ajay Jain, and Pieter Abbeel｜Conference Paper (NeurIPS), 2020｜<a href="https://arxiv.org/abs/2006.11239" target="_blank">https://arxiv.org/abs/2006.11239</a>｜Supports: Core diffusion concept (forward noising and reverse denoising)｜Why read it: This foundational paper establishes the mathematical formulation and simplified training objective that made modern diffusion models competitive with GANs for high-quality image synthesis.
-        </li>
-        <li>
-          <strong>High-Resolution Image Synthesis with Latent Diffusion Models</strong>｜Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer｜Conference Paper (CVPR), 2022｜<a href="https://arxiv.org/abs/2112.10752" target="_blank">https://arxiv.org/abs/2112.10752</a>｜Supports: Latent diffusion efficiency and cross-attention text conditioning｜Why read it: Explains the architecture behind Stable Diffusion, showing how perceptual compression and cross-attention enable text-guided generation without prohibitive pixel-space computation.
-        </li>
-        <li>
-          <strong>Learning Transferable Visual Models From Natural Language Supervision (CLIP)</strong>｜Alec Radford et al. (OpenAI)｜Conference Paper (ICML), 2021｜<a href="https://arxiv.org/abs/2103.00020" target="_blank">https://arxiv.org/abs/2103.00020</a>｜Supports: Text-conditioned generation and shared text-image embedding spaces｜Why read it: Clarifies how text encoders map natural language prompts into vector representations aligned with visual concepts, which text-to-image generators rely on to interpret user prompts.
-        </li>
-        <li>
-          <strong>The Illustrated Stable Diffusion</strong>｜Jay Alammar｜Technical Tutorial / Visual Guide, 2022｜<a href="https://jalammar.github.io/illustrated-stable-diffusion/" target="_blank">https://jalammar.github.io/illustrated-stable-diffusion/</a>｜Supports: End-to-end visual intuition of text encoding, U-Net denoising, and VAE decoding｜Why read it: Translates dense equations from diffusion papers into clear, step-by-step visual diagrams ideal for students learning how tensors flow through each stage of generation.
-        </li>
-        <li>
-          <strong>Hugging Face Diffusers Documentation</strong>｜Hugging Face｜Official Software Documentation, 2024｜<a href="https://huggingface.co/docs/diffusers/index" target="_blank">https://huggingface.co/docs/diffusers/index</a>｜Supports: Practical pipeline components (schedulers, UNet2D/3D, and VAE decoders)｜Why read it: Provides modular, inspectable reference implementations of diffusion schedulers and pipelines so learners can connect theoretical denoising steps to real software architectures.
-        </li>
-      </ol>
-    </section>
+<section id="explain">
+  <h2>From recognising media to generating it</h2>
+  <p>A recognition model answers &ldquo;what is in this image?&rdquo; A generative model answers the reverse: &ldquo;make an image that fits this description.&rdquo; Instead of mapping pixels to a label, it learns what real images, audio or video look like well enough to produce new samples.</p>
 
-    <section>
-      <h2>Connections to Other Sections</h2>
-      <ul>
-        <li>
-          <a href="section-1.html">Section 1 (Fundamentals of Multimedia AI)</a>: Generative AI builds directly on the deep neural network training, representation learning, and pretrained foundation model principles introduced in Section 1, shifting the objective from prediction to data synthesis.
-        </li>
-        <li>
-          <a href="section-6.html">Section 6 (Applications, Evaluation, and Limitations)</a>: While this section explains how generative models synthesize images and video, Section 6 examines how generated outputs are evaluated and addresses critical deployment risks including copyright, deepfake misuse, and dataset bias.
-        </li>
-      </ul>
+  <h3>The diffusion idea</h3>
+  <p>Most current image and video generators are built on diffusion. Training takes a real image, adds noise in many small steps until only static remains, and teaches a network to undo each step (Ho et&nbsp;al., 2020). To generate, the model starts from pure noise and applies the learned denoising steps one after another until an image emerges.</p>
 
-      <h2>Learning Reflection</h2>
-      <p>Working on this section clarified how diffusion models break a complex generation task into many small, manageable denoising steps rather than producing an entire image in a single pass. A common misconception is that generative models store and copy-paste fragments of training images; in reality, they learn statistical patterns in latent space to synthesize novel combinations, though they can still struggle with fine text rendering or exact object counts. One verified technical claim from Rombach et al. (2022) is that training diffusion models in a learned latent space significantly lowers computational requirements compared to pixel-space diffusion while maintaining competitive visual fidelity.</p>
+  <h3>Working in latent space</h3>
+  <p>Denoising every pixel is expensive. Latent diffusion first compresses images with an autoencoder, runs the denoising loop on the small latent representation, and decodes the result back to pixels (Rombach et&nbsp;al., 2022). The paper reports much lower computational requirements than pixel-based diffusion, and the Diffusers docs describe Stable Diffusion v1.5 as light enough for consumer GPUs.</p>
 
-      <h2>AI and Source Use</h2>
-      <p>Generative AI (Gemini) was used to help organize the section outline, refine HTML structure, and check clarity against the project rubric. All technical explanations, equations, and resource claims were independently verified against the primary arXiv papers (Ho et al., 2020; Rombach et al., 2022; Radford et al., 2021) and official Hugging Face documentation before publication.</p>
-    </section>
-  </main>
+  <h3>Text-conditioned generation</h3>
+  <p>To follow a prompt, a text encoder turns the words into embeddings, and cross-attention layers let the denoiser consult them at each step. Stable Diffusion v1.5 uses a frozen CLIP text encoder (Diffusers docs), and CLIP was trained to match images with captions (Radford et&nbsp;al., 2021). A guidance-scale setting trades closeness to the prompt against image quality (Diffusers docs).</p>
 
-  <footer>Introduction to Multimedia Communications · Topic 4: Artificial Intelligence for Multimedia</footer>
+  <h3>Extending to video</h3>
+  <p>Video adds time. OpenAI&rsquo;s Sora report treats video as spacetime patches, much as language models treat text as tokens, and trains a text-conditional diffusion transformer on them (OpenAI, 2024).</p>
+
+  <h3>Generation versus recognition</h3>
+  <p>Both sides rely on a learned link between words and visual content. CLIP uses it to classify images by comparing them with label text, while generators use the text side of that link to steer what gets created. The table below compares the tasks.</p>
+</section>
+
+<section id="diagram">
+  <h2>Concept diagram: text-to-image generation workflow</h2>
+  <figure>
+    <svg viewBox="0 0 780 370" width="100%" role="img" aria-labelledby="fig1t fig1d" xmlns="http://www.w3.org/2000/svg" style="max-width:780px;height:auto">
+      <title id="fig1t">Text-to-image generation with a latent diffusion model</title>
+      <desc id="fig1d">A prompt goes through a text encoder to produce text embeddings. Random noise enters a U-Net denoiser that repeats for T steps, guided by the embeddings through cross-attention. The clean latent is decoded by a VAE decoder into the generated image.</desc>
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--svg-stroke)"/>
+        </marker>
+        <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--svg-accent)"/>
+        </marker>
+      </defs>
+      <style>
+        .b{fill:var(--svg-fill);stroke:var(--svg-stroke);stroke-width:1.6}
+        .bo{fill:var(--svg-fill);stroke:var(--svg-accent);stroke-width:2}
+        .t{fill:var(--svg-text);font:600 14px system-ui,sans-serif;text-anchor:middle}
+        .s{fill:var(--svg-text);font:12px system-ui,sans-serif;text-anchor:middle;opacity:.8}
+        .l{stroke:var(--svg-stroke);stroke-width:1.8;fill:none}
+        .la{stroke:var(--svg-accent);stroke-width:1.8;fill:none}
+      </style>
+
+      <!-- Row 1: text path -->
+      <rect class="b" x="20" y="30" width="130" height="56" rx="8"/>
+      <text class="t" x="85" y="54">Text prompt</text><text class="s" x="85" y="72">&ldquo;a red fox in snow&rdquo;</text>
+      <line class="l" x1="150" y1="58" x2="188" y2="58" marker-end="url(#arr)"/>
+
+      <rect class="b" x="190" y="30" width="170" height="56" rx="8"/>
+      <text class="t" x="275" y="54">Tokenizer + text encoder</text><text class="s" x="275" y="72">(CLIP in Stable Diffusion)</text>
+      <line class="l" x1="360" y1="58" x2="388" y2="58" marker-end="url(#arr)"/>
+
+      <rect class="b" x="390" y="30" width="130" height="56" rx="8"/>
+      <text class="t" x="455" y="54">Text embeddings</text><text class="s" x="455" y="72">guide the denoiser</text>
+
+      <!-- cross attention -->
+      <line class="la" x1="455" y1="86" x2="455" y2="168" stroke-dasharray="6 4" marker-end="url(#arrA)"/>
+      <text class="s" x="545" y="132" style="text-anchor:start">cross-attention</text>
+
+      <!-- Row 2: image path -->
+      <rect class="b" x="20" y="170" width="120" height="70" rx="8"/>
+      <text class="t" x="80" y="200">Random noise</text><text class="s" x="80" y="218">(in latent space)</text>
+      <line class="l" x1="140" y1="205" x2="188" y2="205" marker-end="url(#arr)"/>
+
+      <rect class="bo" x="190" y="170" width="310" height="70" rx="8"/>
+      <text class="t" x="345" y="199">U-Net denoiser + scheduler</text><text class="s" x="345" y="219">removes a little noise at each step</text>
+      <line class="l" x1="500" y1="205" x2="528" y2="205" marker-end="url(#arr)"/>
+
+      <rect class="b" x="530" y="170" width="100" height="70" rx="8"/>
+      <text class="t" x="580" y="200">Clean</text><text class="t" x="580" y="218">latent</text>
+      <line class="l" x1="630" y1="205" x2="658" y2="205" marker-end="url(#arr)"/>
+
+      <rect class="b" x="660" y="170" width="100" height="70" rx="8"/>
+      <text class="t" x="710" y="200">VAE</text><text class="t" x="710" y="218">decoder</text>
+
+      <!-- loop -->
+      <path class="la" d="M420,240 L420,278 L270,278 L270,242" marker-end="url(#arrA)"/>
+      <text class="s" x="345" y="298" style="fill:var(--svg-accent);opacity:1">repeat for T denoising steps</text>
+
+      <!-- output -->
+      <line class="l" x1="710" y1="240" x2="710" y2="288" marker-end="url(#arr)"/>
+      <rect class="b" x="650" y="290" width="120" height="56" rx="8"/>
+      <text class="t" x="710" y="314">Generated</text><text class="t" x="710" y="332">image</text>
+
+      <text class="s" x="20" y="358" style="text-anchor:start">Training runs the other way: noise is added to real images step by step and the U-Net learns to undo it.</text>
+    </svg>
+    <figcaption><strong>Figure 1.</strong> Concept diagram of text-to-image generation with a latent diffusion model. Drawn by <span class="todo">[Your Name]</span>. Source material: Ho et&nbsp;al. (2020) for the denoising process, Rombach et&nbsp;al. (2022) for latent space and cross-attention, and the Hugging Face Diffusers Stable Diffusion pipeline documentation for the component names (VAE, text encoder, U-Net, scheduler).</figcaption>
+  </figure>
+</section>
+
+<section id="compare">
+  <h2>Structured synthesis: generation and recognition tasks compared</h2>
+  <div class="tablewrap">
+  <table>
+    <caption>Table 1. Task comparison across recognition and generation</caption>
+    <thead>
+      <tr><th>Task</th><th>Input &rarr; output</th><th>Representative work</th><th>Key idea</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Image recognition (zero-shot classification)</td>
+        <td>Image + candidate label texts &rarr; best-matching label</td>
+        <td>CLIP (Radford et&nbsp;al., 2021)</td>
+        <td>Image and text encoders trained to pair captions with images; class names are given as text at test time.</td>
+      </tr>
+      <tr>
+        <td>Unconditional image generation</td>
+        <td>Random noise &rarr; image</td>
+        <td>DDPM (Ho et&nbsp;al., 2020)</td>
+        <td>Learned reversal of a gradual noising process.</td>
+      </tr>
+      <tr>
+        <td>Text-to-image generation</td>
+        <td>Prompt (+ noise) &rarr; image</td>
+        <td>Latent diffusion / Stable Diffusion (Rombach et&nbsp;al., 2022)</td>
+        <td>Denoising in a compressed latent space, with cross-attention to text embeddings.</td>
+      </tr>
+      <tr>
+        <td>Image editing (inpainting, super-resolution)</td>
+        <td>Image (+ mask) &rarr; image</td>
+        <td>Latent diffusion (Rombach et&nbsp;al., 2022)</td>
+        <td>Same model family; the paper reports state-of-the-art inpainting results at publication.</td>
+      </tr>
+      <tr>
+        <td>Text-to-video generation</td>
+        <td>Prompt &rarr; video</td>
+        <td>Sora (OpenAI, 2024)</td>
+        <td>Diffusion transformer trained on spacetime patches of video and image latents.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted)">Sources: the five items listed under <a href="#resources">Curated resources</a>. Table entries are paraphrased from each source&rsquo;s abstract or main text.</p>
+</section>
+
+<section id="apps">
+  <h2>Applications</h2>
+  <ul>
+    <li><strong>Image inpainting and super-resolution.</strong> The latent diffusion paper reports state-of-the-art inpainting and strong super-resolution results using the same generative model, which makes it usable for restoring or editing parts of an image rather than only creating new ones (Rombach et&nbsp;al., 2022, <a href="https://doi.org/10.48550/arXiv.2112.10752">doi:10.48550/arXiv.2112.10752</a>).</li>
+    <li><strong>Text-driven video creation and editing.</strong> OpenAI&rsquo;s Sora report demonstrates generating video from text and editing existing video from text prompts using a diffusion-based editing method (OpenAI, 2024, <a href="https://openai.com/index/video-generation-models-as-world-simulators/">technical report</a>).</li>
+    <li><strong>Labelling AI-generated media.</strong> As generated media becomes realistic, C2PA Content Credentials give creators and platforms a signed way to record whether an asset was generated or modified by AI, using a machine-readable &ldquo;digital source type&rdquo; field (C2PA, 2026, <a href="https://c2pa.org/wp-content/uploads/sites/33/2026/07/Use-of-Content-Credentials-to-Identify-Synthetic-and-Non-Synthetic-Content.pdf">white paper</a>).</li>
+  </ul>
+</section>
+
+<section id="resources">
+  <h2>Curated external resources</h2>
+
+  <div class="res">
+    <h3>1. Denoising Diffusion Probabilistic Models</h3>
+    <dl>
+      <dt>Author</dt><dd>Jonathan Ho, Ajay Jain, Pieter Abbeel (UC Berkeley)</dd>
+      <dt>Type, year</dt><dd>Peer-reviewed conference paper, NeurIPS 2020 (primary source)</dd>
+      <dt>Link</dt><dd><a href="https://doi.org/10.48550/arXiv.2006.11239">https://doi.org/10.48550/arXiv.2006.11239</a></dd>
+      <dt>Concept</dt><dd>The forward noising process and learned reverse denoising chain that underlie diffusion generation.</dd>
+      <dt>Why open it</dt><dd>It is the paper that showed diffusion models can produce high-quality samples; start with the abstract and the background section, then see how the generated samples are evaluated.</dd>
+    </dl>
+  </div>
+
+  <div class="res">
+    <h3>2. High-Resolution Image Synthesis with Latent Diffusion Models</h3>
+    <dl>
+      <dt>Author</dt><dd>Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, Bj&ouml;rn Ommer</dd>
+      <dt>Type, year</dt><dd>Peer-reviewed conference paper, CVPR 2022 (primary source)</dd>
+      <dt>Link</dt><dd><a href="https://doi.org/10.48550/arXiv.2112.10752">https://doi.org/10.48550/arXiv.2112.10752</a> (open-access PDF also at <a href="https://openaccess.thecvf.com/content/CVPR2022/html/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.html">CVF Open Access</a>)</dd>
+      <dt>Concept</dt><dd>Running diffusion in a compressed latent space, and conditioning on text through cross-attention.</dd>
+      <dt>Why open it</dt><dd>It explains why Stable Diffusion-style models are practical to train and run; its figures comparing compression levels show the quality/cost trade-off directly.</dd>
+    </dl>
+  </div>
+
+  <div class="res">
+    <h3>3. Learning Transferable Visual Models From Natural Language Supervision (CLIP)</h3>
+    <dl>
+      <dt>Author</dt><dd>Alec Radford, Jong Wook Kim, et&nbsp;al. (OpenAI)</dd>
+      <dt>Type, year</dt><dd>Research paper (arXiv preprint), 2021</dd>
+      <dt>Link</dt><dd><a href="https://doi.org/10.48550/arXiv.2103.00020">https://doi.org/10.48550/arXiv.2103.00020</a></dd>
+      <dt>Concept</dt><dd>The image&ndash;text link used for zero-shot recognition, and the origin of the text encoder used in Stable Diffusion; the bridge between recognition and generation.</dd>
+      <dt>Why open it</dt><dd>It shows how a model can classify images using only label names written as text, which makes the generation-versus-recognition contrast concrete.</dd>
+    </dl>
+  </div>
+
+  <div class="res">
+    <h3>4. Diffusers documentation: Text-to-image</h3>
+    <dl>
+      <dt>Author</dt><dd>Hugging Face</dd>
+      <dt>Type, year</dt><dd>Software documentation and tutorial (continuously updated; no single publication year)</dd>
+      <dt>Link</dt><dd><a href="https://huggingface.co/docs/diffusers/using-diffusers/conditional_image_generation">https://huggingface.co/docs/diffusers/using-diffusers/conditional_image_generation</a></dd>
+      <dt>Concept</dt><dd>The practical generation workflow: pipeline components (VAE, text encoder, U-Net, scheduler), prompts, negative prompts and guidance scale.</dd>
+      <dt>Why open it</dt><dd>It has runnable code, so a learner can reproduce the workflow in Figure 1 and see each parameter&rsquo;s effect.</dd>
+    </dl>
+  </div>
+
+  <div class="res">
+    <h3>5. Video generation models as world simulators</h3>
+    <dl>
+      <dt>Author</dt><dd>OpenAI</dd>
+      <dt>Type, year</dt><dd>Technical report, 15 February 2024</dd>
+      <dt>Link</dt><dd><a href="https://openai.com/index/video-generation-models-as-world-simulators/">https://openai.com/index/video-generation-models-as-world-simulators/</a></dd>
+      <dt>Concept</dt><dd>Text-conditional video generation with a diffusion transformer on spacetime patches, plus its stated limitations.</dd>
+      <dt>Why open it</dt><dd>It shows how the image recipe extends to video. The report says model and implementation details are not included, so treat it as a qualitative overview, not a full specification.</dd>
+    </dl>
+  </div>
+
+  <div class="res">
+    <h3>6. Use of Content Credentials to Identify Synthetic and Non-Synthetic Content</h3>
+    <dl>
+      <dt>Author</dt><dd>Coalition for Content Provenance and Authenticity (C2PA)</dd>
+      <dt>Type, year</dt><dd>Technical white paper based on the C2PA standard, 2026</dd>
+      <dt>Link</dt><dd><a href="https://c2pa.org/wp-content/uploads/sites/33/2026/07/Use-of-Content-Credentials-to-Identify-Synthetic-and-Non-Synthetic-Content.pdf">c2pa.org white paper (PDF)</a></dd>
+      <dt>Concept</dt><dd>Provenance labelling for generated and AI-modified media.</dd>
+      <dt>Why open it</dt><dd>It shows how generated media can carry verifiable labels; its generative-AI labelling section is the most relevant part.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Related pages by fellow students</h2>
+  <ul>
+    <li><a href="student1.html">Fundamentals of Multimedia AI (Student 1)</a> &mdash; this page assumes the basics covered there: how images, audio and video are represented as data and how neural networks learn from it. Diffusion builds directly on that foundation by using a trained network as the denoiser.</li>
+    <li><a href="student6.html">Applications, Evaluation, and Limitations (Student 6)</a> &mdash; I give only three short examples. The FID score I cite for DDPM is an evaluation measure, so Student 6&rsquo;s page is the natural next read for how generated media is judged and where it falls short.</li>
+    <li><a href="student2.html">Image Classification and Object Detection (Student 2)</a> &mdash; CLIP&rsquo;s zero-shot classification is the recognition side of my generation-versus-recognition comparison, and Student 2 explains that side in depth.</li>
+  </ul>
+  <!-- EDIT: replace student1.html / student2.html / student6.html with your classmates' real page URLs -->
+</section>
+
+<section id="takeaways">
+  <h2>Key learning points</h2>
+  <ul>
+    <li>Generation samples new content from a learned model; recognition labels existing content.</li>
+    <li>Diffusion generates by learning to remove noise step by step, and latent space makes this affordable.</li>
+    <li>Text prompts steer generation through a text encoder, cross-attention and a guidance setting.</li>
+    <li>The same recipe extends to video by treating it as spacetime patches.</li>
+    <li>Provenance labels such as C2PA Content Credentials are an emerging response to realistic generated media.</li>
+  </ul>
+
+  <div class="box" id="limits">
+    <p><strong>Limitation / misconception.</strong> Realistic output does not mean reliable output. The DDPM authors note that their models, despite good sample quality, were not competitive on log-likelihood against other likelihood-based models (Ho et&nbsp;al., 2020). The Sora report likewise says the model handles long-range consistency in video often, but not always (OpenAI, 2024).</p>
+  </div>
+
+  <div class="box" id="verified">
+    <p><strong>Verified claim.</strong> On unconditional CIFAR10, the DDPM paper reports an Inception score of 9.46 and an FID of 3.17, which the authors described as state of the art at the time (2020). Checked against the arXiv abstract (v2) on 8 December 2026: <a href="https://arxiv.org/abs/2006.11239">arxiv.org/abs/2006.11239</a>. This is a 2020 result and says nothing about current models.</p>
+  </div>
+</section>
+
+<section id="reflection">
+  <h2>Learning reflection</h2>
+  <p><span class="todo">DRAFT &ndash; rewrite in your own words, then delete this tag.</span></p>
+  <p>Before researching this page I thought of image generators as a kind of search: type a prompt, get a picture that already exists somewhere. Reading the diffusion and latent diffusion papers changed that. Images are built from noise by a learned denoising loop, and the prompt only steers that loop through a text encoder. The idea that helped me most was the split between a compressed latent space and pixel space, because it explains why these models became practical. I also learned to read claims carefully: the Sora report shows impressive samples but is open about its limits. Next, I want to compare how generation quality is measured with the evaluation methods on Student 6&rsquo;s page.</p>
+</section>
+
+<section id="ai-use">
+  <h2>AI and Source Use</h2>
+  <p><span class="todo">DRAFT &ndash; edit so every sentence is true for what you actually did, then delete this tag.</span></p>
+  <p><strong>Tools used:</strong> Claude (an AI assistant from Anthropic) was used to search for and shortlist candidate sources, to draft the page structure, the explanation text, the comparison table and a first version of the diagram, and to suggest annotation wording.</p>
+  <p><strong>Source checking:</strong> <span class="todo">I opened every cited source myself and confirmed its title, authors, year, DOI/URL and the figures I quote, on [date].</span></p>
+  <p><strong>My own work:</strong> <span class="todo">I rewrote the explanation and reflection in my own words, redrew the diagram, and changed [describe your changes]. I can explain the evidence behind each cited claim.</span></p>
+</section>
+
+</main>
+
+<footer>
+  <p>Page by <span class="todo">[Your Name]</span> (<span class="todo">[Student ID]</span>), Section 5, Topic #4. Last checked: 8 December 2026.</p>
+</footer>
+
+</div>
 </body>
 </html>
