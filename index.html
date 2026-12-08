@@ -1,1 +1,309 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多媒體學習站｜小組名稱與主題待填｜多媒體學習站</title><link rel="stylesheet" href="style.css"></head><body><header><p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p><h1>多媒體學習站｜小組名稱與主題待填</h1><nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav></header><main><section class="notice"><strong>使用說明：</strong>這是範本，不是完成的報告。請選擇老師指定主題，替換所有「待填」內容，並依來源查證。</section><section><h2>專題介紹</h2><p>待填：小組主題、為什麼重要，以及讀者完成本網站後可以學到什麼。</p><h3>學習目標</h3><ul><li>待填：目標一</li><li>待填：目標二</li></ul><p>組別：待填｜組員姓名與學號：待填</p></section><section><h2>六章節學習地圖</h2><p>按照基礎概念到應用的順序閱讀。五人組可合併第五、六章或明確分配第六章內容。</p><ol><li><a href="section-1.html">第 1 章｜待填章節名稱</a> — 待填負責人</li><li><a href="section-2.html">第 2 章｜待填章節名稱</a> — 待填負責人</li><li><a href="section-3.html">第 3 章｜待填章節名稱</a> — 待填負責人</li><li><a href="section-4.html">第 4 章｜待填章節名稱</a> — 待填負責人</li><li><a href="section-5.html">第 5 章｜待填章節名稱</a> — 待填負責人</li><li><a href="section-6.html">第 6 章｜待填章節名稱</a> — 待填負責人</li></ol></section><section><h2>開始製作</h2><p>先看<a href="requirements.html">作業要求</a>，再依<a href="github-guide.html">GitHub 教學</a>複製與發布。記得完成<a href="resources.html">資源庫</a>與<a href="contributions.html">分工紀錄</a>。</p></section></main><footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A group learning website exploring artificial intelligence in multimedia.">
+  <title>Multimedia Learning Hub | Team 08</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --navy: #193963;
+      --blue: #2563a6;
+      --pale: #eef3fb;
+      --ink: #243247;
+      --muted: #5d6b7d;
+      --line: #dce4ef;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #f3f5fa;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+    .site-header {
+      background: var(--navy);
+      color: white;
+      padding: 28px max(24px, calc((100% - 1120px) / 2)) 24px;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      opacity: .9;
+    }
+    .site-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .subtitle { margin: 0; color: #e2eaf5; }
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 20px;
+    }
+    .main-nav a {
+      color: white;
+      font-size: .92rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    main {
+      width: min(1120px, calc(100% - 40px));
+      margin: 30px auto 56px;
+    }
+    .notice, .panel {
+      background: white;
+      border-radius: 13px;
+      box-shadow: 0 5px 18px rgba(25, 57, 99, .06);
+      margin-bottom: 18px;
+    }
+    .notice {
+      border-left: 4px solid #e3a53b;
+      padding: 17px 20px;
+      font-size: .94rem;
+    }
+    .panel { padding: 26px; }
+    .panel h2 {
+      margin: 0 0 12px;
+      color: #1e3554;
+      font-size: 1.4rem;
+    }
+    .panel h3 {
+      margin: 20px 0 8px;
+      color: #263d5c;
+      font-size: 1.05rem;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .objectives {
+      margin: 8px 0 0;
+      padding-left: 22px;
+    }
+    .team-line {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+    .chapter-list {
+      margin: 14px 0 0;
+      padding-left: 25px;
+    }
+    .chapter-list li { padding: 7px 0; }
+    a { color: #145a9e; }
+    a:hover { color: #0b3b70; }
+    .chapter-list a { font-weight: 600; }
+    .owner { color: var(--muted); }
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .member {
+      border: 1px solid var(--line);
+      background: #f9fbfe;
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+    .member strong { display: block; color: #1e3554; }
+    .member span { color: var(--muted); font-size: .9rem; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 15px;
+    }
+    .step {
+      background: var(--pale);
+      border-radius: 10px;
+      padding: 15px;
+    }
+    .step strong { color: #1e4778; }
+    footer {
+      background: #e7edf6;
+      color: #526174;
+      text-align: center;
+      padding: 22px;
+      font-size: .9rem;
+    }
+    @media (max-width: 720px) {
+      .intro-grid, .steps { grid-template-columns: 1fr; }
+      .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel { padding: 21px; }
+    }
+    @media (max-width: 460px) {
+      .member-grid { grid-template-columns: 1fr; }
+      main { width: min(100% - 24px, 1120px); }
+      .site-header { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <p class="eyebrow">Introduction to Multimedia Communications</p>
+  <h1>Multimedia Learning Hub</h1>
+  <p class="subtitle">Artificial Intelligence for Multimedia | Team 08</p>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="requirements.html">Assignment Requirements</a>
+    <a href="github-guide.html">GitHub Tutorial</a>
+    <a href="resources.html">Resource Library</a>
+    <a href="contributions.html">Division of Labor Records</a>
+  </nav>
+</header>
+
+<main>
+  <div class="notice">
+    <strong>Welcome:</strong>
+    This learning hub introduces six topics related to artificial intelligence
+    and multimedia. Follow the chapter map below to explore the concepts,
+    methods, examples, and applications contributed by each team member.
+  </div>
+
+  <section class="panel" aria-labelledby="feature-title">
+    <div class="intro-grid">
+      <div>
+        <h2 id="feature-title">Special Feature: Artificial Intelligence for Multimedia</h2>
+        <p>
+          Artificial intelligence is changing how multimedia information is
+          created, analyzed, understood, and evaluated. This website connects
+          fundamental AI techniques with practical multimedia tasks, including
+          image understanding, audio processing, and generative applications.
+        </p>
+        <p>
+          Each chapter focuses on one part of this subject and provides
+          explanations and learning resources to help readers understand
+          both the underlying ideas and their real-world uses.
+        </p>
+      </div>
+      <div>
+        <h3>Learning objectives</h3>
+        <ul class="objectives">
+          <li>Understand key AI concepts and methods used in multimedia.</li>
+          <li>Compare techniques for analyzing images, speech, and other media.</li>
+          <li>Explore practical applications, evaluation methods, and limitations.</li>
+          <li>Use academic and technical resources to continue learning.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="team-line"><strong>Group:</strong> Team 08</p>
+  </section>
+
+  <section class="panel" aria-labelledby="map-title">
+    <h2 id="map-title">Six-Chapter Learning Map</h2>
+    <p>
+      Read the chapters in order, from fundamental multimedia AI concepts
+      to practical applications and evaluation.
+    </p>
+    <ol class="chapter-list">
+      <li>
+        <a href="section-1.html">Chapter 1 | Fundamentals of Multimedia AI</a>
+        <span class="owner"> — Jackson (1123737)</span>
+      </li>
+      <li>
+        <a href="section-2.html">Chapter 2 | Image Classification and Object Detection</a>
+        <span class="owner"> — Lestron (1123739)</span>
+      </li>
+      <li>
+        <a href="section-3.html">Chapter 3 | Image Segmentation and Visual Understanding</a>
+        <span class="owner"> — Mackery (1123741)</span>
+      </li>
+      <li>
+        <a href="section-4.html">Chapter 4 | Speech and Audio Intelligence</a>
+        <span class="owner"> — Ken (1123735)</span>
+      </li>
+      <li>
+        <a href="section-5.html">Chapter 5 | Generative AI for Multimedia</a>
+        <span class="owner"> — Sandar (1123746)</span>
+      </li>
+      <li>
+        <a href="section-6.html">Chapter 6 | Applications, Evaluation, and Limitations</a>
+        <span class="owner"> — Pat (1123829)</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="panel" aria-labelledby="team-title">
+    <h2 id="team-title">Team Members and Responsibilities</h2>
+    <p>Each member is responsible for preparing and maintaining the assigned chapter.</p>
+    <div class="member-grid">
+      <div class="member">
+        <strong>Jackson</strong>
+        <span>Student ID: 1123737</span>
+        <span>Chapter 1 — Fundamentals of Multimedia AI</span>
+      </div>
+      <div class="member">
+        <strong>Lestron</strong>
+        <span>Student ID: 1123739</span>
+        <span>Chapter 2 — Image Classification and Object Detection</span>
+      </div>
+      <div class="member">
+        <strong>Mackery</strong>
+        <span>Student ID: 1123741</span>
+        <span>Chapter 3 — Image Segmentation and Visual Understanding</span>
+      </div>
+      <div class="member">
+        <strong>Ken</strong>
+        <span>Student ID: 1123735</span>
+        <span>Chapter 4 — Speech and Audio Intelligence</span>
+      </div>
+      <div class="member">
+        <strong>Sandar</strong>
+        <span>Student ID: 1123746</span>
+        <span>Chapter 5 — Generative AI for Multimedia</span>
+      </div>
+      <div class="member">
+        <strong>Pat</strong>
+        <span>Student ID: 1123829</span>
+        <span>Chapter 6 — Applications, Evaluation, and Limitations</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="start-title">
+    <h2 id="start-title">How to Use This Website</h2>
+    <div class="steps">
+      <div class="step">
+        <strong>1. Explore the chapters</strong>
+        <p>Choose a chapter from the learning map and read its explanations and examples.</p>
+      </div>
+      <div class="step">
+        <strong>2. Review the resources</strong>
+        <p>Use the resource library and references to explore the topics in greater depth.</p>
+      </div>
+      <div class="step">
+        <strong>3. Understand the applications</strong>
+        <p>Connect the methods to real multimedia tasks and consider their strengths and limitations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Project Resources</h2>
+    <p>
+      Visit the <a href="resources.html">Resource Library</a> for learning materials,
+      the <a href="requirements.html">Assignment Requirements</a> for project instructions,
+      and <a href="contributions.html">Division of Labor Records</a> for team contributions.
+    </p>
+  </section>
+</main>
+
+<footer>
+  Multimedia Learning Hub | Introduction to Multimedia Communications | Team 08
+</footer>
+
+</body>
+</html>
