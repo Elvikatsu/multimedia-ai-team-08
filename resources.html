@@ -1,1 +1,65 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小組資源庫｜多媒體學習站</title><link rel="stylesheet" href="style.css"></head><body><header><p>INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p><h1>小組資源庫</h1><nav><a href="index.html">首頁</a><a href="requirements.html">作業要求</a><a href="github-guide.html">GitHub 教學</a><a href="resources.html">資源庫</a><a href="contributions.html">分工紀錄</a></nav></header><main><section><p>依論文、標準、教學及工具分類整理全組引用資料；相同連結可合併。每位學生的個人頁面仍須有各自的五項資源附註。</p><h2>論文與標準</h2><p>待填：完整標題、作者、年份、DOI／網址與相關章節。</p><h2>教學與技術文件</h2><p>待填。</p><h2>工具與案例</h2><p>待填。</p></section></main><footer>期末專題學習網站範本 · 請以各組內容取代所有提示文字</footer></body></html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resource Library | Multimedia Learning Hub</title><link rel="stylesheet" href="style.css"><style>
+:root{--navy:#193963;--blue:#2563a6;--pale:#eef3fb;--ink:#243247;--muted:#5d6b7d;--line:#dce4ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5fa;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+header{background:var(--navy);color:#fff;padding:27px max(22px,calc((100% - 1080px)/2)) 22px}
+header p{margin:0 0 7px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+header h1{margin:0;font-size:clamp(1.65rem,4vw,2.3rem);line-height:1.25}
+nav{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:18px}nav a{color:white;font-size:.92rem;text-underline-offset:3px}
+main{width:min(1080px,calc(100% - 36px));margin:28px auto 54px}
+.panel{background:#fff;border-radius:13px;padding:24px 26px;margin:0 0 17px;box-shadow:0 5px 18px rgba(25,57,99,.06)}
+h2{margin:0 0 12px;color:#1e3554;font-size:1.35rem}h3{margin:19px 0 7px;color:#263d5c;font-size:1.05rem}
+p{margin:8px 0 13px}a{color:#145a9e}a:hover{color:#0b3b70}
+.note{background:#f5f8fc;border-left:4px solid #e3a53b;padding:13px 16px;border-radius:7px}
+ul,ol{padding-left:24px}li{padding:3px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:#eaf0f8;color:#1e3554}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin-top:14px}
+.card{background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:15px}
+.card h3{margin:0 0 6px}.muted{color:var(--muted);font-size:.92rem}
+footer{background:#e7edf6;color:#526174;text-align:center;padding:21px;font-size:.9rem}
+@media(max-width:600px){.panel{padding:19px}main{width:calc(100% - 24px)}header{padding:23px 17px}table{font-size:.9rem}}
+</style></head>
+<body><header><p>Introduction to Multimedia Communications</p><h1>Resource Library</h1><nav aria-label="Main navigation">
+<a href="index.html">Home</a><a href="requirements.html">Assignment Requirements</a>
+<a href="github-guide.html">GitHub Tutorial</a><a href="resources.html">Resource Library</a>
+<a href="contributions.html">Division of Labor Records</a>
+</nav></header>
+<main>
+<section class="panel">
+<h2>Learning Resources</h2>
+<p>This library collects starting points for studying artificial intelligence in multimedia. Use the official documentation and original research papers where possible, and cite the sources used in each chapter.</p>
+<div class="note">Resource links are external learning references. Each chapter owner should select sources that directly support the claims and examples on their page.</div>
+</section>
+<section class="panel">
+<h2>General AI and Machine Learning</h2>
+<div class="cards">
+<div class="card"><h3>PyTorch Documentation</h3><p>Guides and API references for building and training machine-learning models.</p><a href="https://pytorch.org/docs/stable/index.html" target="_blank" rel="noopener">Open PyTorch docs</a></div>
+<div class="card"><h3>TensorFlow Tutorials</h3><p>Practical tutorials covering machine learning and neural networks.</p><a href="https://www.tensorflow.org/tutorials" target="_blank" rel="noopener">Open TensorFlow tutorials</a></div>
+<div class="card"><h3>Hugging Face</h3><p>Model resources, datasets, and tutorials for modern AI applications.</p><a href="https://huggingface.co/learn" target="_blank" rel="noopener">Open Hugging Face Learn</a></div>
+</div>
+</section>
+<section class="panel">
+<h2>Computer Vision and Image Understanding</h2>
+<div class="cards">
+<div class="card"><h3>CS231n: Convolutional Neural Networks</h3><p>University course materials about visual recognition and deep learning.</p><a href="https://cs231n.stanford.edu/" target="_blank" rel="noopener">Open CS231n</a></div>
+<div class="card"><h3>COCO Dataset</h3><p>A widely used dataset for object detection, segmentation, and image captioning.</p><a href="https://cocodataset.org/" target="_blank" rel="noopener">Open COCO</a></div>
+<div class="card"><h3>Segment Anything</h3><p>Research project and resources for promptable image segmentation.</p><a href="https://segment-anything.com/" target="_blank" rel="noopener">Open Segment Anything</a></div>
+</div>
+</section>
+<section class="panel">
+<h2>Speech and Audio</h2>
+<div class="cards">
+<div class="card"><h3> librosa</h3><p>Python library and documentation for music and audio analysis.</p><a href="https://librosa.org/doc/latest/index.html" target="_blank" rel="noopener">Open librosa documentation</a></div>
+<div class="card"><h3> torchaudio</h3><p>Audio processing tools integrated with the PyTorch ecosystem.</p><a href="https://docs.pytorch.org/audio/stable/index.html" target="_blank" rel="noopener">Open torchaudio documentation</a></div>
+</div>
+</section>
+<section class="panel">
+<h2>Research Paper Search</h2>
+<ul>
+<li><a href="https://arxiv.org/" target="_blank" rel="noopener">arXiv</a> — open research preprints.</li>
+<li><a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a> — search for academic publications.</li>
+<li><a href="https://openaccess.thecvf.com/" target="_blank" rel="noopener">CVF Open Access</a> — computer vision conference papers.</li>
+<li><a href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener">IEEE Xplore</a> — engineering and signal-processing publications (access may depend on your institution).</li>
+</ul>
+</section></main><footer>Multimedia Learning Hub | Team 08</footer></body></html>
