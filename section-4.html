@@ -47,6 +47,78 @@
     .note { border-left: 4px solid var(--accent); background: #f2f6ff; padding: .8rem 1rem; border-radius: 0 10px 10px 0; }
     footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .9rem; }
     @media (max-width: 560px) { header { padding: 2.5rem 1.1rem; } .arrow { transform: rotate(90deg); } }
+  
+    /* Dark MultimediaLab theme aligned with the project homepage */
+    :root {
+      --ink: #eef3fb;
+      --muted: #aab7ca;
+      --paper: #101827;
+      --card: #172338;
+      --accent: #56e0e8;
+      --accent-soft: rgba(86, 224, 232, .12);
+      --line: rgba(255,255,255,.12);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(86,224,232,.08), transparent 34rem),
+        radial-gradient(ellipse at 90% 12%, rgba(156,140,255,.09), transparent 32rem),
+        var(--paper);
+      color: var(--ink);
+    }
+    header {
+      background: linear-gradient(125deg, #101827, #172b45 58%, #25345a);
+      border-bottom: 1px solid var(--line);
+    }
+    header p { color: #d2deef; }
+    section {
+      background: rgba(23,35,56,.94);
+      border-color: var(--line);
+      box-shadow: 0 12px 32px rgba(0,0,0,.18);
+    }
+    h1, h2, h3, strong { color: #f4f7fc; }
+    .lead, .caption, footer { color: var(--muted); }
+    .mini {
+      background: #1d2b42;
+      border-color: var(--line);
+    }
+    .tag {
+      color: #56e0e8;
+      background: rgba(86,224,232,.12);
+    }
+    .step {
+      color: #eafcff;
+      background: rgba(86,224,232,.10);
+      border-color: rgba(86,224,232,.28);
+    }
+    .arrow { color: #56e0e8; }
+    th {
+      color: #f4f7fc;
+      background: #263650;
+    }
+    td { color: #dce6f4; }
+    th, td { border-color: var(--line); }
+    tr:nth-child(even) td { background: rgba(255,255,255,.025); }
+    a { color: #69e6ed; }
+    a:hover { color: #c6f36b; }
+    .resource { border-color: var(--line); }
+    .note {
+      color: #e8f2fc;
+      background: rgba(86,224,232,.08);
+      border-left-color: #56e0e8;
+    }
+    code {
+      color: #c6f36b;
+      background: rgba(198,243,107,.08);
+      padding: .12rem .3rem;
+      border-radius: 5px;
+    }
+    footer { color: #9aa8bb; }
+    @media (prefers-reduced-motion: no-preference) {
+      section, .mini, .step { transition: border-color .2s ease, transform .2s ease, background .2s ease; }
+      .mini:hover { border-color: rgba(86,224,232,.35); transform: translateY(-2px); }
+    }
+
   </style>
 </head>
 <body>
