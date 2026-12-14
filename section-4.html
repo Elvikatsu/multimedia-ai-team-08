@@ -119,17 +119,152 @@
       .mini:hover { border-color: rgba(86,224,232,.35); transform: translateY(-2px); }
     }
 
-  </style>
+  
+/* Shared chapter navigation, matching Sections 1 and 2 */
+.chapter-nav {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  margin:18px 0 8px; padding:12px 0;
+  border-top:1px solid rgba(255,255,255,.12);
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.chapter-nav a {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:8px 12px; border:1px solid rgba(255,255,255,.14);
+  border-radius:999px; color:#cbd8e9; text-decoration:none;
+  font-size:.88rem; font-weight:600; line-height:1.25;
+  background:rgba(255,255,255,.035); transition:.2s ease;
+}
+.chapter-nav a:hover {
+  color:#101827; background:#56e0e8; border-color:#56e0e8;
+  transform:translateY(-1px);
+}
+.chapter-nav a.active {
+  color:#101827; background:#56e0e8; border-color:#56e0e8;
+}
+.chapter-pager {
+  display:flex; justify-content:space-between; align-items:stretch;
+  gap:12px; margin:28px 0 12px;
+}
+.chapter-pager a {
+  display:flex; flex:1; flex-direction:column; gap:4px;
+  padding:14px 18px; border:1px solid rgba(86,224,232,.28);
+  border-radius:14px; background:rgba(23,35,56,.94);
+  color:#eef3fb; text-decoration:none; font-weight:700;
+  transition:.2s ease;
+}
+.chapter-pager a:last-child { text-align:right; align-items:flex-end; }
+.chapter-pager a:hover {
+  border-color:#56e0e8; background:rgba(86,224,232,.10);
+  transform:translateY(-2px);
+}
+.chapter-pager small { color:#aab7ca; font-size:.78rem; font-weight:500; }
+@media(max-width:620px) {
+  .chapter-nav { gap:6px; }
+  .chapter-nav a { font-size:.78rem; padding:7px 9px; }
+  .chapter-pager { gap:8px; }
+  .chapter-pager a { padding:11px; font-size:.88rem; }
+}
+
+
+/* Primary chapter navigation matching Sections 1 and 2 */
+.nav-wrap {
+  position:sticky; top:0; z-index:1000;
+  background:rgba(16,24,39,.94);
+  border-bottom:1px solid rgba(255,255,255,.10);
+  backdrop-filter:blur(16px);
+}
+.nav-container {
+  max-width:1320px; margin:auto; padding:13px 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:15px;
+}
+.brand {
+  display:flex; align-items:center; gap:9px; flex-shrink:0;
+  color:#f4f7fc; text-decoration:none; font-weight:800;
+}
+.brand-mark {
+  display:grid; place-items:center; width:30px; height:30px;
+  border-radius:9px; color:#101827; background:#56e0e8; font-weight:900;
+}
+.nav-links { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.nav-links a {
+  padding:7px 9px; border-radius:7px; color:#aebacc;
+  font-size:.82rem; font-weight:650; text-decoration:none;
+  transition:color .2s,background .2s;
+}
+.nav-links a:hover { color:#56e0e8; background:rgba(255,255,255,.06); }
+.nav-links a.active { color:#56e0e8; background:rgba(86,224,232,.1); }
+.menu-btn {
+  display:none; border:1px solid rgba(255,255,255,.16);
+  background:transparent; color:white; border-radius:9px;
+  padding:7px 11px; font-size:18px; cursor:pointer;
+}
+.page-header {
+  position:relative; overflow:hidden; padding:38px 40px 34px;
+  border-radius:18px; margin:26px 0 22px;
+  border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(130deg,rgba(29,78,216,.34),rgba(23,35,56,.96) 72%);
+  box-shadow:0 18px 55px rgba(0,0,0,.2);
+}
+.page-header:after {
+  content:""; position:absolute; width:280px; height:280px;
+  right:-95px; top:-155px; border:1px solid rgba(86,224,232,.2);
+  border-radius:50%; box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.018);
+  pointer-events:none;
+}
+.page-header > * { position:relative; z-index:1; }
+.page-header h1 { max-width:850px; margin:17px 0 15px; font-size:clamp(2rem,4.5vw,3.15rem); line-height:1.12; letter-spacing:-.055em; }
+.page-header .chapter-kicker {
+  display:inline-block; padding:8px 14px; border-radius:999px;
+  border:1px solid rgba(86,224,232,.28); background:rgba(86,224,232,.10);
+  color:#56e0e8; font-size:.82rem; font-weight:800; letter-spacing:.08em;
+  text-transform:uppercase;
+}
+@media(max-width:900px) {
+  .nav-container { align-items:flex-start; padding:12px 16px; }
+  .menu-btn { display:block; }
+  .nav-links {
+    display:none; position:absolute; top:60px; left:12px; right:12px;
+    padding:12px; border:1px solid rgba(255,255,255,.12);
+    border-radius:13px; background:#172338;
+    box-shadow:0 15px 35px rgba(0,0,0,.28);
+    flex-direction:column; align-items:stretch;
+  }
+  .nav-links.open { display:flex; }
+  .nav-links a { padding:9px 10px; }
+  .page-header { padding:28px 23px; }
+}
+
+
+/* Primary chapter navigation matching Sections 1 and 2 */
+.nav-wrap{position:sticky;top:0;z-index:1000;background:rgba(16,24,39,.94);border-bottom:1px solid rgba(255,255,255,.10);backdrop-filter:blur(16px)}
+.nav-container{max-width:1320px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:9px;flex-shrink:0;color:#f4f7fc;text-decoration:none;font-weight:800}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#101827;background:#56e0e8;font-weight:900}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{padding:7px 9px;border-radius:7px;color:#aebacc;font-size:.82rem;font-weight:650;text-decoration:none;transition:color .2s,background .2s}
+.nav-links a:hover{color:#56e0e8;background:rgba(255,255,255,.06)}
+.nav-links a.active{color:#56e0e8;background:rgba(86,224,232,.1)}
+.menu-btn{display:none;border:1px solid rgba(255,255,255,.16);background:transparent;color:white;border-radius:9px;padding:7px 11px;font-size:18px;cursor:pointer}
+.page-header{position:relative;overflow:hidden;padding:38px 40px 34px;border-radius:18px;margin:26px 0 22px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(130deg,rgba(29,78,216,.34),rgba(23,35,56,.96) 72%);box-shadow:0 18px 55px rgba(0,0,0,.2)}
+.page-header:after{content:"";position:absolute;width:280px;height:280px;right:-95px;top:-155px;border:1px solid rgba(86,224,232,.2);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.018);pointer-events:none}
+.page-header>*{position:relative;z-index:1}
+.page-header h1{max-width:850px;margin:17px 0 15px;font-size:clamp(2rem,4.5vw,3.15rem);line-height:1.12;letter-spacing:-.055em}
+.chapter-kicker{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid rgba(86,224,232,.28);background:rgba(86,224,232,.10);color:#56e0e8;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:900px){.nav-container{align-items:flex-start;padding:12px 16px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:60px;left:12px;right:12px;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:#172338;box-shadow:0 15px 35px rgba(0,0,0,.28);flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.nav-links a{padding:9px 10px}.page-header{padding:28px 23px}}
+
+</style>
 </head>
 <body>
-<header>
+<div class="nav-wrap"><nav class="nav-container" aria-label="Primary Navigation"><a class="brand" href="index.html"><span class="brand-mark">M</span><span>Multimedia<span style="color:var(--cyan,#56e0e8)">Lab.</span></span></a><button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="nav-links" id="navLinks"><a href="index.html">Home</a><a href="section-1.html">1. Fundamentals</a><a href="section-2.html">2. Classification &amp; Detection</a><a href="section-3.html">3. Segmentation</a><a href="section-4.html" class="active" aria-current="page">4. Speech &amp; Audio AI</a><a href="section-5.html">5. Generative AI</a><a href="section-6.html">6. Applications</a><a href="requirements.html">Requirements</a><a href="github-guide.html">GitHub Guide</a><a href="resources.html">Resources</a><a href="contributions.html">Contributions</a></div></nav></div>
+
+<header class="page-header">
   <div class="wrap">
     <div class="eyebrow">Final Project · Part 4</div>
-    <h1>Speech and Audio Intelligence</h1>
+    <div class="chapter-kicker">Topic #4 · Artificial Intelligence for Multimedia</div>
+<h1>Speech and Audio Intelligence</h1>
     <p>How computers process spoken language and other sounds to recognize words, understand audio information, and produce speech.</p>
   </div>
 </header>
-
 <main>
   <section id="explanation">
     <span class="tag">2 · Original explanation</span>
@@ -292,5 +427,18 @@
 <footer>
   Speech and Audio Intelligence · Final Project · Part 4
 </footer>
+
+<script>
+(function () {
+  const button = document.getElementById('menuBtn');
+  const links = document.getElementById('navLinks');
+  if (!button || !links) return;
+  button.addEventListener('click', function () {
+    const isOpen = links.classList.toggle('open');
+    button.setAttribute('aria-expanded', String(isOpen));
+  });
+})();
+</script>
+
 </body>
 </html>
