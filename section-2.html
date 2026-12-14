@@ -3,62 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
 <title>Section 2: Image Classification and Object Detection | Multimedia Learning Hub</title>
 <link rel="stylesheet" href="style.css">
 <style>
-:root{--primary:#1d4ed8;--primary-dark:#1e3a8a;--primary-light:#eff6ff;--accent:#0f766e;--accent-light:#f0fdfa;--bg:#f8fafc;--surface:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0}
+:root{--ink:#101827;--panel:#172338;--panel2:#1d2d46;--muted:#9aa8bb;--line:rgba(255,255,255,.12);--cyan:#56e0e8;--violet:#9c8cff;--lime:#c6f36b;--orange:#ff9b71}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-a{color:var(--primary)}
-.navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.nav-container{max-width:1120px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
-.nav-container a{text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:550;padding:6px 9px;border-radius:6px;transition:background .18s,color .18s}
-.nav-container a:hover{background:var(--primary-light);color:var(--primary)}
-.nav-container a.active{background:var(--primary);color:white}
-.container{max-width:1000px;margin:32px auto;padding:0 20px}
-.page-header{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 100%);color:white;padding:34px 38px;border-radius:12px;margin-bottom:26px;box-shadow:0 4px 12px rgba(29,78,216,.15);position:relative;overflow:hidden}
-.page-header:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-90px;top:-140px;box-shadow:0 0 0 30px rgba(255,255,255,.035),0 0 0 65px rgba(255,255,255,.025)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:#f4f7fb;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.75;overflow-x:hidden}
+a{color:var(--cyan);text-decoration:none}
+a:hover{color:#a9f5f6}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 5%,rgba(86,224,232,.11),transparent 34%),radial-gradient(ellipse at 90% 18%,rgba(156,140,255,.12),transparent 34%),radial-gradient(ellipse at 55% 95%,rgba(255,155,113,.06),transparent 38%)}
+.nav-wrap{position:sticky;top:0;z-index:100;background:rgba(16,24,39,.84);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.09)}
+.nav-container{max-width:1180px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px;color:#f7f9fc;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.brand-mark{width:33px;height:33px;display:grid;place-items:center;border-radius:10px;color:#101827;background:linear-gradient(135deg,var(--cyan),var(--lime));font-size:16px}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{padding:7px 9px;border-radius:7px;color:#aebacc;font-size:.82rem;font-weight:650;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--cyan);background:rgba(255,255,255,.06)}
+.nav-links a.active{color:var(--cyan);background:rgba(86,224,232,.1)}
+.menu-btn{display:none;border:1px solid var(--line);background:transparent;color:white;border-radius:9px;padding:7px 11px;font-size:18px}
+.container{max-width:1000px;margin:36px auto 0;padding:0 22px}
+.page-header{position:relative;overflow:hidden;padding:38px 40px 34px;border-radius:18px;margin-bottom:22px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(130deg,rgba(29,78,216,.34),rgba(23,35,56,.96) 72%);box-shadow:0 18px 55px rgba(0,0,0,.2)}
+.page-header:after{content:"";position:absolute;width:280px;height:280px;right:-95px;top:-155px;border:1px solid rgba(86,224,232,.2);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.018)}
 .page-header>*{position:relative;z-index:1}
-.badge{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:650;letter-spacing:.03em;text-transform:uppercase;margin-bottom:10px}
-.page-header h1{margin:0 0 12px;font-size:clamp(1.8rem,4vw,2.35rem);line-height:1.25;letter-spacing:-.035em}
-.author-meta{font-size:.93rem;color:#dbeafe;display:flex;flex-wrap:wrap;gap:8px 18px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:26px 30px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.card h2{margin:0 0 15px;font-size:1.32rem;color:#0f172a;border-bottom:2px solid var(--primary-light);padding-bottom:8px;letter-spacing:-.02em}
-.card p{margin:0 0 14px}.card p:last-child{margin-bottom:0}
-.inline-link{color:var(--primary);font-weight:650;text-decoration:underline;text-underline-offset:3px}
-figure{margin:0;background:#fcfdfe;border:1px solid var(--border);border-radius:10px;padding:18px;text-align:center}
-.vision-figure{margin:1rem 0}.vision-figure svg{width:100%;height:auto;max-width:780px;display:block;margin:auto}
-figcaption{font-size:.9em;color:var(--muted);text-align:left;margin-top:12px;line-height:1.55}
-.vision-table{overflow-x:auto;border:1px solid var(--border);border-radius:9px}
-table{width:100%;border-collapse:collapse;font-size:.94rem;min-width:620px}
-th,td{border:1px solid var(--border);padding:12px 15px;text-align:left;vertical-align:top}
-th{background:#f1f5f9;font-weight:650;color:#0f172a}
-tr:nth-child(even) td{background:#f8fafc}
-.vision-sources{padding-left:1.35rem;margin:0}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid rgba(86,224,232,.25);background:rgba(86,224,232,.09);color:var(--cyan);font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.page-header h1{max-width:760px;margin:17px 0 15px;font-size:clamp(2rem,4.5vw,3.15rem);line-height:1.12;letter-spacing:-.055em}
+.author-meta{display:flex;flex-wrap:wrap;gap:8px 19px;color:#b9c6d7;font-size:.88rem}
+.author-meta strong{color:#f7f9fc}
+.card{padding:25px 29px;margin-bottom:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(29,45,70,.92),rgba(21,32,51,.94));box-shadow:0 12px 35px rgba(0,0,0,.13)}
+.card h2{margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(86,224,232,.2);font-size:1.28rem;letter-spacing:-.025em;color:#f5f8fc}
+.card p{margin:0 0 14px;color:#c1ccda}
+.card p:last-child{margin-bottom:0}
+.inline-link{color:var(--cyan);font-weight:700;text-decoration:underline;text-decoration-color:rgba(86,224,232,.4);text-underline-offset:3px}
+figure{margin:0;padding:18px;border:1px solid var(--line);border-radius:12px;background:#f1f5f9;text-align:center}
+.vision-figure{margin:1rem 0}
+.vision-figure svg{width:100%;height:auto;max-width:780px;display:block;margin:auto}
+figcaption{margin-top:12px;font-size:.88rem;color:#526174;text-align:left;line-height:1.55}
+.vision-table{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;min-width:620px;border-collapse:collapse;font-size:.92rem;color:#dce5f1}
+th,td{padding:12px 15px;border:1px solid rgba(255,255,255,.1);text-align:left;vertical-align:top}
+th{background:rgba(86,224,232,.1);color:#dffcff;font-weight:750}
+tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+.vision-sources{margin:0;padding-left:1.35rem;color:#c1ccda}
 .vision-sources li{margin-bottom:.85rem;padding-left:.2rem}
 .vision-sources li:last-child{margin-bottom:0}
-.callout{border-radius:8px;padding:17px 20px;margin-top:12px;background:var(--accent-light);border-left:4px solid var(--accent)}
-.callout p{margin:0}
+.vision-sources a{color:var(--cyan);text-decoration:underline;text-decoration-color:rgba(86,224,232,.35);text-underline-offset:3px}
 .section-links{display:flex;gap:10px;flex-wrap:wrap}
-.section-links a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--primary-light);color:var(--primary);padding:9px 13px;border-radius:7px;font-size:.88rem;font-weight:650;transition:background .2s,transform .2s}
-.section-links a:hover{background:#dbeafe;transform:translateY(-2px)}
-footer{text-align:center;color:var(--muted);font-size:.86rem;padding:24px 18px 38px}
-@media(max-width:650px){.nav-container{gap:5px;padding:10px 14px}.nav-container a{font-size:.8rem;padding:6px 7px}.container{margin:20px auto;padding:0 14px}.page-header{padding:27px 23px}.card{padding:21px 19px}.author-meta{gap:5px 13px}}
+.section-links a{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid rgba(86,224,232,.24);border-radius:9px;background:rgba(86,224,232,.07);color:var(--cyan);font-size:.86rem;font-weight:750;transition:transform .2s,background .2s}
+.section-links a:hover{transform:translateY(-3px);background:rgba(86,224,232,.13)}
+.callout{padding:17px 20px;border:1px solid rgba(86,224,232,.18);border-left:4px solid var(--cyan);border-radius:10px;background:rgba(86,224,232,.06)}
+.callout p{margin:0;color:#c1ccda}
+footer{margin-top:28px;padding:25px 20px 34px;border-top:1px solid var(--line);color:#8291a6;text-align:center;font-size:.82rem}
+.footer-inner{max-width:1000px;margin:auto}
+@media(max-width:850px){.nav-container{align-items:flex-start}.nav-links{justify-content:flex-end}}
+@media(max-width:650px){
+.nav-container{align-items:center;padding:12px 16px}.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:60px;left:12px;right:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#172338;box-shadow:0 15px 35px rgba(0,0,0,.28);flex-direction:column;align-items:stretch}
+.nav-links.open{display:flex}.nav-links a{padding:9px 10px}
+.container{margin:22px auto 0;padding:0 14px}.page-header{padding:28px 23px}.card{padding:21px 19px}.author-meta{gap:5px 13px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<nav class="navbar" aria-label="Primary Navigation"><div class="nav-container">
+<div class="ambient"></div>
+<div class="nav-wrap"><nav class="nav-container" aria-label="Primary Navigation">
+<a class="brand" href="index.html"><span class="brand-mark">M</span><span>Multimedia<span style="color:var(--cyan)">Lab.</span></span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<div class="nav-links" id="navLinks">
 <a href="index.html">Home</a>
 <a href="section-1.html">1. Fundamentals</a>
 <a href="section-2.html" class="active">2. Classification &amp; Detection</a>
 <a href="section-3.html">3. Segmentation</a>
 <a href="section-4.html">4. Speech &amp; Audio AI</a>
 <a href="section-5.html">5. Generative AI</a>
-<a href="section-6.html">6. Applications &amp; Evaluation</a>
-<a href="resources.html">Resource Library</a>
+<a href="section-6.html">6. Applications</a>
+<a href="requirements.html">Requirements</a>
+<a href="github-guide.html">GitHub Guide</a>
+<a href="resources.html">Resources</a>
 <a href="contributions.html">Contributions</a>
-</div></nav>
+</div></nav></div>
 
 <main class="container">
 <header class="page-header">
@@ -130,6 +155,12 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;padding:24px 18px 3
 <div class="callout"><p>ChatGPT assisted with drafting, HTML and diagram design. Technical claims were cross-checked against research papers and official documentation. No model was trained or tested.</p></div>
 </section>
 </main>
-<footer>Team 08 · Multimedia AI Learning Hub · Section 2 authored by Lestron Simpson (S1123739)</footer>
+<footer><div class="footer-inner">© 2026 Multimedia Learning Hub · Team 08 · Section 2 authored by Lestron Simpson (S1123739)</div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰';});
+navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+</script>
 </body>
 </html>
