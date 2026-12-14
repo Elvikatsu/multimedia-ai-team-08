@@ -1,30 +1,69 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GitHub Tutorial | Multimedia Learning Hub</title><link rel="stylesheet" href="style.css"><style>
-:root{--navy:#193963;--blue:#2563a6;--pale:#eef3fb;--ink:#243247;--muted:#5d6b7d;--line:#dce4ef}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5fa;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
-header{background:var(--navy);color:#fff;padding:27px max(22px,calc((100% - 1080px)/2)) 22px}
-header p{margin:0 0 7px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-header h1{margin:0;font-size:clamp(1.65rem,4vw,2.3rem);line-height:1.25}
-nav{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:18px}nav a{color:white;font-size:.92rem;text-underline-offset:3px}
-main{width:min(1080px,calc(100% - 36px));margin:28px auto 54px}
-.panel{background:#fff;border-radius:13px;padding:24px 26px;margin:0 0 17px;box-shadow:0 5px 18px rgba(25,57,99,.06)}
-h2{margin:0 0 12px;color:#1e3554;font-size:1.35rem}h3{margin:19px 0 7px;color:#263d5c;font-size:1.05rem}
-p{margin:8px 0 13px}a{color:#145a9e}a:hover{color:#0b3b70}
-.note{background:#f5f8fc;border-left:4px solid #e3a53b;padding:13px 16px;border-radius:7px}
-ul,ol{padding-left:24px}li{padding:3px 0}
-table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:#eaf0f8;color:#1e3554}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin-top:14px}
-.card{background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:15px}
-.card h3{margin:0 0 6px}.muted{color:var(--muted);font-size:.92rem}
-footer{background:#e7edf6;color:#526174;text-align:center;padding:21px;font-size:.9rem}
-@media(max-width:600px){.panel{padding:19px}main{width:calc(100% - 24px)}header{padding:23px 17px}table{font-size:.9rem}}
-</style></head>
-<body><header><p>Introduction to Multimedia Communications</p><h1>GitHub Tutorial</h1><nav aria-label="Main navigation">
-<a href="index.html">Home</a><a href="requirements.html">Assignment Requirements</a>
-<a href="github-guide.html">GitHub Tutorial</a><a href="resources.html">Resource Library</a>
-<a href="contributions.html">Division of Labor Records</a>
-</nav></header>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Tutorial | Multimedia Learning Hub</title>
+<style>
+:root{--ink:#eef3fb;--muted:#aab7ca;--line:rgba(255,255,255,.12);--bg:#101827;--accent:#56e0e8;--card:#172338}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(86,224,232,.07),transparent 34rem),radial-gradient(ellipse at 90% 10%,rgba(156,140,255,.08),transparent 32rem),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.nav-wrap{position:sticky;top:0;z-index:1000;background:rgba(16,24,39,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.nav-container{max-width:1320px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:9px;flex-shrink:0;color:#f4f7fc;text-decoration:none;font-weight:800}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#101827;background:#56e0e8;font-weight:900}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{padding:7px 9px;border-radius:7px;color:#aebacc;font-size:.82rem;font-weight:650;text-decoration:none;transition:color .2s,background .2s}
+.nav-links a:hover{color:#56e0e8;background:rgba(255,255,255,.06)}
+.nav-links a.active{color:#56e0e8;background:rgba(86,224,232,.1)}
+.menu-btn{display:none;border:1px solid var(--line);background:transparent;color:white;border-radius:9px;padding:7px 11px;font-size:18px;cursor:pointer}
+header{max-width:1080px;margin:34px auto 24px;padding:38px 40px 34px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(130deg,rgba(29,78,216,.34),rgba(23,35,56,.96) 72%);box-shadow:0 18px 55px rgba(0,0,0,.2);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:280px;height:280px;right:-95px;top:-155px;border:1px solid rgba(86,224,232,.2);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.018);pointer-events:none}
+header>*{position:relative;z-index:1}
+header p{margin:0 0 8px;color:#56e0e8;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+header h1{margin:0;color:#f4f7fc;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2}
+main{width:min(1080px,calc(100% - 36px));margin:0 auto 54px}
+.panel{background:rgba(23,35,56,.94);border:1px solid var(--line);border-radius:15px;padding:24px 26px;margin:0 0 17px;box-shadow:0 10px 28px rgba(0,0,0,.14)}
+h2{margin:0 0 12px;color:#f4f7fc;font-size:1.35rem}
+h3{margin:19px 0 7px;color:#f4f7fc;font-size:1.05rem}
+p{margin:8px 0 13px}
+a{color:#69e6ed}a:hover{color:#c6f36b}
+.note{background:rgba(255,155,113,.10);border-left:4px solid #ff9b71;padding:13px 16px;border-radius:7px;color:#f4e8df}
+ul,ol{padding-left:24px}li{padding:4px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;color:#dce6f4}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#263650;color:#f4f7fc}
+tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+code{color:#c6f36b;background:rgba(198,243,107,.08);padding:2px 5px;border-radius:5px}
+footer{color:var(--muted);text-align:center;padding:22px;border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:900px){.nav-container{align-items:flex-start;padding:12px 16px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:60px;left:12px;right:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#172338;box-shadow:0 15px 35px rgba(0,0,0,.28);flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.nav-links a{padding:9px 10px}header{margin:22px 12px;padding:28px 23px}}
+@media(max-width:600px){.panel{padding:19px}main{width:calc(100% - 24px)}table{font-size:.9rem}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+<nav class="nav-container" aria-label="Primary navigation">
+<a class="brand" href="index.html"><span class="brand-mark">M</span><span>Multimedia<span style="color:#56e0e8">Lab.</span></span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<div class="nav-links" id="navLinks">
+<a href="index.html">Home</a>
+<a href="section-1.html">1. Fundamentals</a>
+<a href="section-2.html">2. Classification &amp; Detection</a>
+<a href="section-3.html">3. Segmentation</a>
+<a href="section-4.html">4. Speech &amp; Audio AI</a>
+<a href="section-5.html">5. Generative AI</a>
+<a href="section-6.html">6. Applications</a>
+<a href="requirements.html">Requirements</a>
+<a class="active" aria-current="page" href="github-guide.html">GitHub Guide</a>
+<a href="resources.html">Resources</a>
+<a href="contributions.html">Contributions</a>
+</div>
+</nav>
+</div>
+<header>
+<p>Introduction to Multimedia Communications · Team 08</p>
+<h1>GitHub Tutorial</h1>
+</header>
 <main>
 <section class="panel">
 <h2>Publishing the Group Website with GitHub Pages</h2>
@@ -65,9 +104,25 @@ footer{background:#e7edf6;color:#526174;text-align:center;padding:21px;font-size
 </section>
 <section class="panel">
 <h2>Common Problems</h2>
-<table><tr><th>Problem</th><th>What to check</th></tr>
+<table><thead><tr><th>Problem</th><th>What to check</th></tr></thead><tbody>
 <tr><td>404 page</td><td>Check the exact filename, capitalization, folder, and link path.</td></tr>
 <tr><td>Homepage does not appear</td><td>Make sure the published folder contains a file named <code>index.html</code>.</td></tr>
 <tr><td>Changes do not appear</td><td>Confirm the commit, deployment status, branch, and Pages source.</td></tr>
-<tr><td>Styles are missing</td><td>Check that <code>style.css</code> exists in the expected folder and that the HTML link path is correct.</td></tr></table>
-</section></main><footer>Multimedia Learning Hub | Team 08</footer></body></html>
+<tr><td>Styles are missing</td><td>Check that <code>style.css</code> exists in the expected folder and that the HTML link path is correct.</td></tr>
+</tbody></table>
+</section>
+</main>
+<footer>Multimedia Learning Hub | Team 08</footer>
+<script>
+(function(){
+ const button=document.getElementById('menuBtn');
+ const links=document.getElementById('navLinks');
+ if(!button||!links)return;
+ button.addEventListener('click',function(){
+  const open=links.classList.toggle('open');
+  button.setAttribute('aria-expanded',String(open));
+ });
+})();
+</script>
+</body>
+</html>
