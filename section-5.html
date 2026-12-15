@@ -272,10 +272,10 @@
   <p>Most current image and video generators are built on diffusion. Training takes a real image, adds noise in many small steps until only static remains, and teaches a network to undo each step (Ho et&nbsp;al., 2020). To generate, the model starts from pure noise and applies the learned denoising steps one after another until an image emerges.</p>
 
   <h3>Working in latent space</h3>
-  <p>Denoising every pixel is expensive. Latent diffusion first compresses images with an autoencoder, runs the denoising loop on the small latent representation, and decodes the result back to pixels (Rombach et&nbsp;al., 2022). The paper reports much lower computational requirements than pixel-based diffusion, and the Diffusers docs describe Stable Diffusion v1.5 as light enough for consumer GPUs.</p>
+  <p>Denoising every pixel is expensive. Latent diffusion first compresses images with an autoencoder, runs the denoising loop on the small latent representation, and decodes the result back to pixels (Rombach et&nbsp;al., 2022). The paper reports much lower computational requirements than pixel-based diffusion, and the Diffusers docs describe Stable Diffusion as light enough for consumer GPUs.</p>
 
   <h3>Text-conditioned generation</h3>
-  <p>To follow a prompt, a text encoder turns the words into embeddings, and cross-attention layers let the denoiser consult them at each step. Stable Diffusion v1.5 uses a frozen CLIP text encoder (Diffusers docs), and CLIP was trained to match images with captions (Radford et&nbsp;al., 2021). A guidance-scale setting trades closeness to the prompt against image quality (Diffusers docs).</p>
+  <p>To follow a prompt, a text encoder turns the words into embeddings, and cross-attention layers let the denoiser consult them at each step. Stable Diffusion uses a frozen CLIP text encoder (Diffusers docs), and CLIP was trained to match images with captions (Radford et&nbsp;al., 2021). A guidance-scale setting trades closeness to the prompt against image quality (Diffusers docs).</p>
 
   <h3>Extending to video</h3>
   <p>Video adds time. OpenAI&rsquo;s Sora report treats video as spacetime patches, much as language models treat text as tokens, and trains a text-conditional diffusion transformer on them (OpenAI, 2024).</p>
